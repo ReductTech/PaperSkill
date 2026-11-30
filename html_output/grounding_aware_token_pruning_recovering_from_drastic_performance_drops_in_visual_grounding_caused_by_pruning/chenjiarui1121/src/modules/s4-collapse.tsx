@@ -18,7 +18,7 @@ export function S4Collapse(_: WidgetProps) {
   const exact = i === 3;
   const kept = useMemo(() => new Set(pruneKeep('cls', t / 100, 'cap')), [t]);
   const pruned = Array.from({ length: N }, (_, j) => j).filter(j => !kept.has(j));
-  
+
   const path = FIG4.tokens.map((tk, j) => `${j ? 'L' : 'M'}${x(tk)} ${y(FIG4.cls[j])}`).join(' ');
   const labels: Lab[] = [
     ...[0, 25, 50, 75].map(g => ({ x: PL - 12, y: y(g) + 9, t: g, a: 'end' as const })),
