@@ -1,8 +1,4 @@
-/* Paper-specific overrides. This is the ONLY stylesheet the generator edits.
-   Keep the semantic color roles from tokens.css stable (see contract.md §5):
-   --blue = guidance/current, --green = success/paper method, --red = failure/old,
-   --orange = emphasis, --purple = auxiliary. */
-
+/* Paper-specific overrides. Keep semantic color roles from tokens.css stable. */
 :root {
   --ld-soft: #f6f8fc;
   --ld-line: #d7deea;
@@ -12,15 +8,15 @@
   --ld-paper: #fffaf0;
 }
 
-/* ---------- shared page primitives (body = 1472 × 622 design px) ---------- */
 .ld-page { position: relative; width: 100%; height: 100%; display: grid; gap: 28px; color: var(--ld-ink); font-size: var(--ppt-body-text); line-height: 1.4; align-items: start; }
 .ld-page p, .ld-page h3, .ld-page figure, .ld-page table, .ld-page ul, .ld-page ol { margin: 0; }
 .ld-page ul, .ld-page ol { padding-left: 1.3em; }
 .ld-page svg { display: block; flex: none; }
-.ld-col { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
+.ld-col { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
 .ld-row { display: flex; align-items: center; gap: 12px; }
 .ld-wrap { flex-wrap: wrap; }
 .ld-text { font-size: var(--ppt-body-text); line-height: 1.4; }
+.ld-small { font-size: 20px; line-height: 1.35; }
 .ld-h { font-size: var(--ppt-body-heading); font-weight: 800; line-height: 1.25; }
 .ld-em { font-size: var(--ppt-body-emphasis); font-weight: 800; line-height: 1.1; }
 .ld-muted { color: var(--ld-muted); }
@@ -29,30 +25,44 @@
 .ld-red { color: var(--red); }
 .ld-orange { color: var(--orange); }
 .ld-purple { color: var(--purple); }
-.ld-chip, .ld-btn { font: inherit; font-size: var(--ppt-body-text); color: var(--ld-ink); background: #fff; border: 2px solid var(--ld-line); cursor: pointer; white-space: nowrap; }
-.ld-chip { min-height: 52px; padding: 2px 18px; border-radius: 999px; }
+
+.ld-chip, .ld-btn { font: inherit; font-size: var(--ppt-body-text); color: var(--ld-ink); background: #fff; border: 2px solid var(--ld-line); cursor: pointer; white-space: nowrap; transition: border-color .15s, background .15s; }
+.ld-chip { min-height: 48px; padding: 2px 16px; border-radius: 999px; }
 .ld-chip:hover, .ld-btn:hover:not(:disabled) { border-color: var(--blue); }
 .ld-chip.is-on { background: #eef3fb; border-color: var(--blue); color: var(--blue); font-weight: 700; }
-.ld-btn { min-height: 56px; padding: 4px 20px; border-radius: 12px; }
+.ld-btn { min-height: 52px; padding: 4px 18px; border-radius: 12px; }
 .ld-btn-main { background: var(--blue); border-color: var(--blue); color: #fff; }
 .ld-btn:disabled { opacity: .4; cursor: default; }
 .ld-chip:focus-visible, .ld-btn:focus-visible, .ld-click:focus-visible { outline: 4px solid rgba(39,68,110,.45); outline-offset: 3px; }
+
 .ld-check { display: flex; align-items: center; gap: 12px; cursor: pointer; }
-.ld-check input { width: 28px; height: 28px; accent-color: var(--blue); flex: none; }
+.ld-check input { width: 26px; height: 26px; accent-color: var(--blue); flex: none; }
 .ld-feedback { padding: 10px 16px; border-radius: 12px; border-left: 6px solid; font-size: var(--ppt-body-text); line-height: 1.4; }
 .ld-feedback.is-good { background: rgba(34,141,92,.08); border-color: var(--green); }
 .ld-feedback.is-bad { background: rgba(196,63,82,.08); border-color: var(--red); }
 .ld-feedback.is-info { background: rgba(39,68,110,.06); border-color: var(--blue); }
-.ld-card { background: #fff; border: 2px solid var(--ld-line); border-radius: 14px; padding: 12px 18px; display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+
+.ld-card { background: #fff; border: 2px solid var(--ld-line); border-radius: 14px; padding: 12px 16px; display: flex; flex-direction: column; gap: 6px; min-width: 0; transition: border-color .15s, background .15s; }
 .ld-card.is-old { border-color: rgba(196,63,82,.45); }
 .ld-card.is-new { border-color: rgba(34,141,92,.55); }
+.ld-card.is-active { border-color: var(--blue); background: #f3f7fe; }
+
+.ld-badge { display: inline-flex; align-items: center; gap: 4px; padding: 2px 10px; border-radius: 999px; font-size: 18px; font-weight: 700; }
+.ld-badge.is-good { background: rgba(34,141,92,.12); color: var(--green); }
+.ld-badge.is-bad { background: rgba(196,63,82,.12); color: var(--red); }
+.ld-badge.is-info { background: rgba(39,68,110,.1); color: var(--blue); }
+.ld-badge.is-warn { background: rgba(217,119,6,.14); color: var(--orange); }
+
+.ld-quiz-opt { width: 100%; text-align: left; font: inherit; font-size: 21px; padding: 10px 14px; border-radius: 12px; border: 2px solid var(--ld-line); background: #fff; color: var(--ld-ink); cursor: pointer; }
+.ld-quiz-opt:hover { border-color: var(--blue); }
+.ld-quiz-opt.is-right { border-color: var(--green); background: rgba(34,141,92,.1); color: var(--green); font-weight: 700; }
+.ld-quiz-opt.is-wrong { border-color: var(--red); background: rgba(196,63,82,.09); color: var(--red); }
+
 .ld-formula { background: var(--ld-soft); border: 1px solid var(--ld-line); border-radius: 14px; padding: 8px 18px; font-family: "Cambria Math", Georgia, serif; font-size: var(--ppt-body-heading); }
 .ld-code { font-family: var(--ui-font-mono); color: var(--blue); background: #eef3fb; border-radius: 8px; padding: 2px 8px; }
 .ld-click { cursor: pointer; }
 .ld-scene { border-radius: 12px; box-shadow: 0 0 0 1px var(--ld-line); overflow: hidden; background: var(--ld-wall); }
 .ld-note { background: var(--ld-paper); border: 2px dashed #e5cf9f; border-radius: 12px; padding: 10px 16px; line-height: 1.5; }
-.ld-note mark { background: none; font-weight: 700; padding: 0 2px; border-radius: 4px; }
-.ld-note s { color: var(--red); }
 .ld-table { border-collapse: collapse; width: 100%; font-size: var(--ppt-body-text); }
 .ld-table th, .ld-table td { border-bottom: 1px solid var(--ld-line); padding: 6px 10px; text-align: left; }
 .ld-table th { color: var(--ld-muted); font-weight: 600; }
@@ -61,11 +71,9 @@
 .ld-bar { transition: width .35s; }
 @media (prefers-reduced-motion: reduce) { .ld-bar { transition: none !important; } }
 
-/* ---------- page grids ---------- */
 .ld-split { grid-template-columns: 640px minmax(0, 1fr); }
 .ld-split-even { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
 
-/* ---------- cover (animation area ≈ 664 × 324) ---------- */
 .ld-cover { display: flex; gap: 18px; align-items: flex-start; height: 100%; }
 .ld-cover-side { display: flex; flex-direction: column; gap: 12px; padding-top: 4px; min-width: 0; flex: 1; }
 .ld-cover-side p { margin: 0; font-size: 22px; line-height: 1.35; color: #8a96a8; }

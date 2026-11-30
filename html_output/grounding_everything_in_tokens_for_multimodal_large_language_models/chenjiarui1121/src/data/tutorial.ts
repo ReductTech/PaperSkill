@@ -6,31 +6,31 @@ export const tutorial: TutorialData = {
   },
   "meta": {
     "titleEn": "Grounding Everything in Tokens for Multimodal Large Language Models",
-    "titleZh": "GETok：用一套格子词，让多模态大模型准确指出图中位置",
+    "titleZh": "GETok：用二维空间词表，让多模态大模型原生理解图像位置",
     "venue": "arXiv 2512.10554 · CVPR 2026",
     "authors": "Xiangxuan Ren, Zhongdao Wang, Liping Hou, Pin Tang, Guoqing Wang, Chao Ma",
     "affiliation": "上海交通大学 · 华为中央研究院",
     "domain": "多模态大模型 · 视觉定位与分割",
-    "coreProblem": "多模态大模型只能一个词一个词地写，用文字或一维编号写位置，词多、还丢了上下左右的关系。",
-    "coreInsight": "在词表里加入 32 × 32 个格子词和 10 个偏移词：先用格子词粗定位，再用偏移词挪准或删掉，不改模型结构。",
+    "coreProblem": "自回归 MLLM 依赖逐位数字或一维编号输出坐标，不仅 token 冗长，还破坏了二维空间的拓扑连续性。",
+    "coreInsight": "不改模型架构，只在词表中扩展 32×32 个 grid token 和 10 个 offset/<DELETE> token：先粗定位，再迭代自修正，兼顾精度与效率。",
     "keywords": [
-      "网格词",
-      "偏移词",
-      "统一定位表示",
-      "自我修正",
+      "Grid Token",
+      "Offset Token",
+      "二维空间词表",
+      "迭代自修正",
       "GRPO 强化学习",
       "指代分割"
     ]
   },
   "hero": {
     "oldMethod": {
-      "title": "原来：用文字写坐标",
-      "desc": "一串数字一位一位地写，写错一位，点就飞到别处。",
+      "title": "常规做法：逐位数字坐标",
+      "desc": "坐标拆成十几个字符输出，错一位就可能偏移半张图。",
       "componentId": "cover-compare"
     },
     "newMethod": {
-      "title": "GETok：先落子，再挪半格",
-      "desc": "用格子词说出位置，再用偏移词挪准、删掉落错的点。",
+      "title": "GETok：Grid Token + Offset 精修",
+      "desc": "先用二维网格词元粗定位，再用偏移词元微调或删除错点。",
       "componentId": "cover-compare"
     }
   },
@@ -38,44 +38,44 @@ export const tutorial: TutorialData = {
     {
       "kind": "chapter",
       "id": "chap-1",
-      "title": "提出问题",
+      "title": "一、坐标表示的失真",
       "modules": [
         {
           "kind": "module",
           "id": "m1",
-          "title": "大模型要说出位置，得先决定用什么词来写",
-          "desc": "切换四种写法",
+          "title": "为什么 MLLM 定位别扭：四种空间编码方案对比",
+          "desc": "切换四种空间表示，对比序列长度与结构短板",
           "componentId": "g01-ways"
         },
         {
           "kind": "module",
           "id": "m2",
-          "title": "用文字写坐标，写错几位和差多远对不上",
-          "desc": "拖动或点选预测值，比较错位数和真实距离",
+          "title": "数字分词悖论：199 写成 200 错三位，写成 999 却只错一位",
+          "desc": "拖动预测值，实时对比真实空间距离与逐位交叉熵惩罚",
           "componentId": "g02-digits"
         }
       ],
       "scenes": [
         {
           "id": "g01-ways",
-          "title": "大模型要说出位置，得先决定用什么词来写",
-          "goal": "同一个方框，有四种写法：文字坐标、图块编号、一维分格词、二维网格词，所需的词数从约 13 个到 2 个不等。",
-          "summary": "四种位置写法对比，网格词最短",
-          "interaction": "切换四种写法",
-          "next": "文字坐标最常见，它的毛病出在哪？",
-          "notes": "依据：§1 第 2 段与图 2：(a) 文字坐标（如 Qwen2.5-VL）词元长约 13；(b) 基于图块（如 ClawMachine）约 9；(c) 一维分格词（如 Pix2Seq）为 4；(d) 本文网格词为 2。图块方法的问题：图块大小由视觉编码器固定，纹理与几何纠缠，易混淆纹理相似但位置不同的物体。分格词的问题：一维索引的微小变化不能反映二维拓扑的平滑变化。",
+          "title": "为什么 MLLM 定位别扭：四种空间编码方案对比",
+          "goal": "同样表示一个目标框，纯文本坐标要耗费约 13 个 token，而 GETok 的二维 grid token 只需 2 个，且原生保留二维拓扑。",
+          "summary": "对比文本坐标、图块索引、一维分格与二维网格词元的长度与拓扑保留度",
+          "interaction": "切换四种空间表示方案，对比示例输出与 token 消耗",
+          "next": "纯文本坐标最常见，但它隐藏着一个致命的训练误差悖论。",
+          "notes": "出处：§1 第 2 段与图 2：(a) 文本坐标（Qwen2.5-VL）约 13 token；(b) Patch 索引（ClawMachine）约 9 token，受编码器网格束缚且纹理与几何纠缠；(c) 1D bin（Pix2Seq）4 token，一维索引难以平滑反映二维拓扑；(d) GETok 2D grid token 仅 2 token。",
           "componentId": "g01-ways",
           "moduleId": "m1",
           "thumbnail": "./thumbnails/g01-ways.jpg"
         },
         {
           "id": "g02-digits",
-          "title": "用文字写坐标，写错几位和差多远对不上",
-          "goal": "坐标按数字一位一位写、一位一位地算错：把 199 写成 200 三位全错，写成 999 却只错一位。",
-          "summary": "文字坐标的训练误差与真实距离不一致",
-          "interaction": "拖动或点选预测值，比较错位数和真实距离",
-          "next": "那就换一种自带位置的词：网格词。",
-          "notes": "依据：图 2(a)：真值 x1 = 199，x2 = 200，x3 = 999，交叉熵损失 L(x3−x1) < L(x2−x1)，而距离相反。§1：文字方法难以保持空间拓扑，带来语法开销和分词偏差。\n页面按“逐位比较”演示这一现象，实际损失取决于分词方式。",
+          "title": "数字分词悖论：199 写成 200 错三位，写成 999 却只错一位",
+          "goal": "逐位预测数字时，交叉熵只看字符匹不匹配，完全不懂几何距离——离真值只差 1 像素反而比差 800 像素罚得更重。",
+          "summary": "文本坐标的逐位损失与真实欧氏距离严重背离",
+          "interaction": "拖动预测值滑块或点击快捷数值，对比空间距离与错位数",
+          "next": "要彻底消除分词失真，就要让词表本身自带二维坐标结构。",
+          "notes": "出处：图 2(a)：真值 x1=199，x2=200，x3=999，交叉熵 L(x3−x1) < L(x2−x1)，与真实空间距离完全相反；§1 指出文本坐标存在语法开销与分词偏差。",
           "componentId": "g02-digits",
           "moduleId": "m2",
           "thumbnail": "./thumbnails/g02-digits.jpg"
@@ -85,63 +85,63 @@ export const tutorial: TutorialData = {
     {
       "kind": "chapter",
       "id": "chap-2",
-      "title": "解决：网格词",
+      "title": "二、二维网格词表",
       "modules": [
         {
           "kind": "module",
           "id": "m3",
-          "title": "把图切成方格，每个格子一个专用的词",
-          "desc": "点图上的格子，看它的格子词和邻居",
+          "title": "Grid Token：在词表中直接嵌入 n × n 二维空间锚点",
+          "desc": "点击画布任意网格，观察四邻域索引与拓扑对应关系",
           "componentId": "g03-grid"
         },
         {
           "kind": "module",
           "id": "m4",
-          "title": "点、方框、折线、轮廓，都用同一套格子词写",
-          "desc": "切换四种格式，看输出的词和图上的效果",
+          "title": "一套词表通吃四类任务：点、框、折线与掩码分割",
+          "desc": "切换四种定位格式，查看对应的 token 序列与画布渲染",
           "componentId": "g04-formats"
         },
         {
           "kind": "module",
           "id": "m5",
-          "title": "把轮廓换成格子词：按重合度贪心地挑格子",
-          "desc": "一步步点“试下一块”",
+          "title": "免训练数据转换：贪心算法将掩码压缩成最少 grid token",
+          "desc": "逐步尝试候选格点，观察 IoU 增长曲线与筛选逻辑",
           "componentId": "g05-greedy"
         }
       ],
       "scenes": [
         {
           "id": "g03-grid",
-          "title": "把图切成方格，每个格子一个专用的词",
-          "goal": "GETok 在词表里加入 n × n 个格子词 <grid 行,列>，每个词对应图上的一个格子，词本身就带着二维位置。",
-          "summary": "网格词把位置变成词表里的词",
-          "interaction": "点图上的格子，看它的格子词和邻居",
-          "next": "有了格子词，各种定位任务都能用它来写。",
-          "notes": "依据：§3.1：T_grid = {<grid i,j> | i, j ∈ {0,…,n−1}}；§4.1：grid size 32；§1：不修改自回归结构，只扩充词表。页面为可读性画成 16 × 16。",
+          "title": "Grid Token：在词表中直接嵌入 n × n 二维空间锚点",
+          "goal": "GETok 不修改自回归架构，只在词表中扩展 n × n 个可学习词元 <grid i,j>，让每个词天然携带行列位置与邻域关系。",
+          "summary": "32×32 网格词元直接把二维空间嵌入语言词表",
+          "interaction": "点击左图任意格子，查看对应的 grid token 及其上下左右邻域",
+          "next": "有了原生二维空间词元，各种异构定位任务就能统一成同一种语法。",
+          "notes": "出处：§3.1：T_grid = {<grid i,j> | i, j ∈ {0,…,n−1}}；§4.1 默认 n=32（1024 个新词元）；§1 强调无需修改自回归框架。演示图采用 16×16 以便交互点选。",
           "componentId": "g03-grid",
           "moduleId": "m3",
           "thumbnail": "./thumbnails/g03-grid.jpg"
         },
         {
           "id": "g04-formats",
-          "title": "点、方框、折线、轮廓，都用同一套格子词写",
-          "goal": "点是一个格子词，方框是左上和右下两个，折线按顺序列出，轮廓是几个关键格子再交给 SAM 画出。",
-          "summary": "一套词统一四种定位格式",
-          "interaction": "切换四种格式，看输出的词和图上的效果",
-          "next": "轮廓是一整块区域，训练数据怎样变成几个格子词？",
-          "notes": "依据：图 1(a) 与图 3：<box>…</box>、<pl>…</pl>、<seg>…</seg> 等格式；§3.3.1 与图 7：用 SAM 把预测的框和点转成轮廓；表 1 中 GETok 不训练专门的分割解码器（Mask Dec. ✘）。图中格子位置为示意。",
+          "title": "一套词表通吃四类任务：点、框、折线与掩码分割",
+          "goal": "点是 1 个格点，框是左上+右下 2 个格点，折线按序排列，分割则输出少量关键格点再交由现成 SAM 还原精细掩码。",
+          "summary": "单一空间词表统一 Point / Box / Polyline / Mask 四种输出",
+          "interaction": "切换四种定位格式，观察输出序列长度与可视化几何",
+          "next": "分割标注原本是像素级掩码，训练前怎样自动转成几个 grid token？",
+          "notes": "出处：图 1(a)、图 3（<box>、<pl>、<seg> 语法）；§3.3.1 与图 7 说明由 SAM 将预测点/框转为掩码；表 1 确认 GETok 不训练专用 Mask Decoder。",
           "componentId": "g04-formats",
           "moduleId": "m4",
           "thumbnail": "./thumbnails/g04-formats.jpg"
         },
         {
           "id": "g05-greedy",
-          "title": "把轮廓换成格子词：按重合度贪心地挑格子",
-          "goal": "每个格子点交给 SAM 得到一块候选区域；按和答案的重合度从高到低试，加上后重合度变高才留下。",
-          "summary": "贪心算法把分割答案转成最少的格子词",
-          "interaction": "一步步点“试下一块”",
-          "next": "格子还是太粗，怎样再准一点？",
-          "notes": "依据：§3.2.1 与图 5、式 (1)：以 n² 个格点为提示输入 SAM 得到 K 个候选掩码；目标是用最少的格点使并集与真值 IoU ≥ τ；贪心：按 IoU 降序遍历，若加入后 IoU 提高则保留。该转换无需训练。页面用小鸟的几个部件代替 SAM 的候选掩码，重合度在 100 × 100 栅格上计算。",
+          "title": "免训练数据转换：贪心算法将掩码压缩成最少 grid token",
+          "goal": "先用格点提示 SAM 生成候选区域，再按与真值掩码的 IoU 降序贪心合并——只有能推高并集 IoU 的格点才被保留。",
+          "summary": "免训练贪心筛选，自动把海量分割掩码转为精简 grid token 序列",
+          "interaction": "逐步点击“试下一块”，同时观察右侧 IoU 阶梯爬升曲线",
+          "next": "32×32 网格虽然紧凑，但颗粒度偏粗；直接加密网格又会让词表暴涨，怎么破？",
+          "notes": "出处：§3.2.1、图 5、式 (1)：以 n² 格点提示 SAM 得到候选掩码，按 IoU 降序贪心加入直至并集满足阈值。全自动、无需训练。演示在 100×100 栅格上实时计算并集 IoU。",
           "componentId": "g05-greedy",
           "moduleId": "m5",
           "thumbnail": "./thumbnails/g05-greedy.jpg"
@@ -151,91 +151,82 @@ export const tutorial: TutorialData = {
     {
       "kind": "chapter",
       "id": "chap-3",
-      "title": "解决：偏移词",
+      "title": "三、偏移精修与两阶段 GRPO",
       "modules": [
         {
           "kind": "module",
           "id": "m6",
-          "title": "格子太粗，就加 10 个偏移词把点挪半格",
-          "desc": "点偏移按钮，看红点怎么移动",
+          "title": "用 10 个 Offset Token 撬动 4 倍有效分辨率",
+          "desc": "操作 3×3 方向盘与删除键，体验局部半格微调与词表节省",
           "componentId": "g06-offset"
         },
         {
           "kind": "module",
           "id": "m7",
-          "title": "先粗定位、再自我修正：偏的挪回来，错的删掉",
-          "desc": "切换第一轮和第二轮",
+          "title": "Propose-and-Refine：第二轮回看自己的预测并自我纠错",
+          "desc": "切换两轮预测，点击任意格点查看对应的偏移或删除指令",
           "componentId": "g07-refine"
         },
         {
           "kind": "module",
           "id": "m8",
-          "title": "偏移词的训练数据：按离边界的远近分四类",
-          "desc": "点图上的格子，看它属于哪一类、该配什么词",
+          "title": "偏移监督构造：按离边界远近划分四类空间区域",
+          "desc": "点击任意格点或开启全图热力分层，查看四类区域的真值标签",
           "componentId": "g08-regions"
+        },
+        {
+          "kind": "module",
+          "id": "m9",
+          "title": "两阶段 GRPO：先学落点准确，再专门奖励“改得更好”",
+          "desc": "切换两个 RL 阶段；拖动关键点数 mp 观察密度奖励曲线",
+          "componentId": "g09-rl"
         }
       ],
       "scenes": [
         {
           "id": "g06-offset",
-          "title": "格子太粗，就加 10 个偏移词把点挪半格",
-          "goal": "9 个偏移词让点往八个方向挪半格或不动，再加 1 个删除词。1024 + 10 个词就能达到 64 × 64 的精度。",
-          "summary": "偏移词用 10 个词换来 4 倍精度",
-          "interaction": "点偏移按钮，看红点怎么移动",
-          "next": "偏移词不只是更准，还能让模型改正自己的错误。",
-          "notes": "依据：§3.1：T_offset = {<OFF δu,δv>} ∪ {<DELETE>}，δu, δv ∈ {−1, 0, 1}；§1：32² 网格加 10 个偏移词达到 64² 有效精度，而不是新增 64² − 32² = 3072 个格子词；§4.1：offset size 64。页面上 <OFF 列,行> 的写法与挪动方向为示意。",
+          "title": "用 10 个 Offset Token 撬动 4 倍有效分辨率",
+          "goal": "与其把词表从 1024 暴增到 4096（64×64），不如只新增 9 个半格偏移词元加 1 个 <DELETE>——用 10 个词换来等效 64×64 精度。",
+          "summary": "1024 + 10 个词元即可达到 64×64 有效精度，省下 3062 个词表槽位",
+          "interaction": "点击右侧 3×3 偏移方向键或 <DELETE>，观察红点如何精修",
+          "next": "这 10 个偏移词元不仅提升分辨率，还解锁了多轮自修正能力。",
+          "notes": "出处：§3.1：T_offset = {<OFF δu,δv>} ∪ {<DELETE>}，δu,δv ∈ {−1,0,1}；§1 与 §4.1 说明 32² 网格配 10 个偏移词元达到 64² 有效精度。",
           "componentId": "g06-offset",
           "moduleId": "m6",
           "thumbnail": "./thumbnails/g06-offset.jpg"
         },
         {
           "id": "g07-refine",
-          "title": "先粗定位、再自我修正：偏的挪回来，错的删掉",
-          "goal": "模型第一轮用格子词给出几个点，第二轮回看自己的答案，用偏移词把偏的点挪准、把落错的点删掉。",
-          "summary": "两轮输出：格子词提议，偏移词修正",
-          "interaction": "切换第一轮和第二轮",
-          "next": "模型怎么学会该往哪挪、该删哪个？",
-          "notes": "依据：图 1(b)、图 4、图 7：红点为格子词提议，蓝线为偏移，绿点为修正后的点；§1：<DELETE> 可递归拒绝错误，把一次性预测变成迭代推理。页面中的 7 个点为示例。",
+          "title": "Propose-and-Refine：第二轮回看自己的预测并自我纠错",
+          "goal": "第一轮用 grid token 给出粗略提议，第二轮让模型检视上轮输出，用 offset token 把边缘点拉进目标、用 <DELETE> 剔除错点。",
+          "summary": "把一次性盲猜升级为“粗提议 → 自我纠错”的两轮迭代推理",
+          "interaction": "切换两轮视图，或直接点击图上任意红/绿点查看单个点的修正指令",
+          "next": "模型怎么学会哪些点该挪、哪些点该直接删掉？关键在四类训练区域的划分。",
+          "notes": "出处：图 1(b)、图 4、图 7：红点为 grid token 提议，蓝线为 offset 偏移，绿点为精修结果；§1 指出 <DELETE> 支持迭代剔除错误预测。",
           "componentId": "g07-refine",
           "moduleId": "m7",
           "thumbnail": "./thumbnails/g07-refine.jpg"
         },
         {
           "id": "g08-regions",
-          "title": "偏移词的训练数据：按离边界的远近分四类",
-          "goal": "物体内部的点不动，边界外侧的点往里挪，远处的点删掉，靠近易混淆物体的难点也删掉。",
-          "summary": "四类格点各自对应一个偏移答案",
-          "interaction": "点图上的格子，看它属于哪一类、该配什么词",
-          "next": "监督训练之后，还可以用强化学习继续提升。",
-          "notes": "依据：§3.2.2：Inside → <OFF0,0>；Ring（边界附近的外部点）→ 非零偏移；Far → <DELETE>；Hard-Delete（困难边界情况）→ <DELETE>；采样偏向 Inside 与 Ring；作者称模拟监督优于真实生成。“难删的点”放在虫子旁是本教程的示例，论文未给出具体定义细节（见补充材料）。",
+          "title": "偏移监督构造：按离边界远近划分四类空间区域",
+          "goal": "作者按与目标边界的相对位置把格点分为 Inside、Ring、Far 与 Hard-Delete 四类，分别绑定静止、向内偏移或删除标签。",
+          "summary": "四类边界区域构建清晰偏移监督，采样重点向边界环带倾斜",
+          "interaction": "点击左图任意格子或勾选全图分层热力图，查看对应偏移真值",
+          "next": "冷启动 SFT 打好底子后，作者进一步引入两阶段 GRPO 强化学习。",
+          "notes": "出处：§3.2.2：Inside → <OFF0,0>；Ring（边界外环）→ 非零偏移；Far 与 Hard-Delete → <DELETE>；采样偏向 Inside 与 Ring。虫子旁难删点为教学示意。",
           "componentId": "g08-regions",
           "moduleId": "m8",
           "thumbnail": "./thumbnails/g08-regions.jpg"
-        }
-      ]
-    },
-    {
-      "kind": "chapter",
-      "id": "chap-4",
-      "title": "解决：强化学习",
-      "modules": [
-        {
-          "kind": "module",
-          "id": "m9",
-          "title": "强化学习分两步：先奖励选对格子，再奖励改得更好",
-          "desc": "切换两个阶段；拖动关键点数量看奖励变化",
-          "componentId": "g09-rl"
-        }
-      ],
-      "scenes": [
+        },
         {
           "id": "g09-rl",
-          "title": "强化学习分两步：先奖励选对格子，再奖励改得更好",
-          "goal": "第一步奖励格式、不重复、轮廓、方框和关键点数量；第二步专门奖励修正带来的提升，防止模型干脆不挪。",
-          "summary": "两阶段奖励设计",
-          "interaction": "切换两个阶段；拖动关键点数量看奖励变化",
-          "next": "这些设计的效果如何？",
-          "notes": "依据：§3.3 与图 6：从监督训练的冷启动模型开始，两阶段 GRPO；§3.3.1 奖励：格式、不重复、掩码（SAM 生成掩码，分段函数）、方框（IoU 与角点 L1）、语义关键点（命中率与分布，用 1 − e^(−m_p/5) 与 0.02·m_p 平衡点数）；§3.3.2：设计不当会让模型不预测偏移，因此设格式、逐点（−1/0/+1）、方框增益、掩码 IoU 增益奖励；§4.1：第二阶段只训练 200 步。页面曲线把两项相减画出，仅用于说明点数的平衡。",
+          "title": "两阶段 GRPO：先学落点准确，再专门奖励“改得更好”",
+          "goal": "阶段一用格式、不重复、掩码、框和点数密度奖励优化落点；阶段二专门奖励修正后的 IoU 净增益，防止模型偷懒躺平不挪点。",
+          "summary": "双阶段几何感知 GRPO，将落点探索与迭代精修解耦优化",
+          "interaction": "切换两个阶段；在阶段一拖动关键点数量 mp 观察奖励峰值",
+          "next": "整套“二维词表 + 偏移精修 + 两阶段 GRPO”在基准测试上究竟赢了多少？",
+          "notes": "出处：§3.3 与图 6：从 SFT 冷启动开始两阶段 GRPO。阶段一奖励含格式、不重复、SAM 掩码分段奖励、框 IoU/L1、点数平衡项 (1−e^(−m_p/5) − 0.02m_p)；阶段二含格式、逐点 +1/0/−1、框与掩码 IoU 增益，仅训 200 步（§4.1）。",
           "componentId": "g09-rl",
           "moduleId": "m9",
           "thumbnail": "./thumbnails/g09-rl.jpg"
@@ -244,111 +235,102 @@ export const tutorial: TutorialData = {
     },
     {
       "kind": "chapter",
-      "id": "chap-5",
-      "title": "检验：效果",
+      "id": "chap-4",
+      "title": "四、实验验证与帕累托优势",
       "modules": [
         {
           "kind": "module",
           "id": "m10",
-          "title": "分割任务上，强化学习版平均 72.7，同类最高",
-          "desc": "切换监督训练与强化学习",
+          "title": "指代分割（RES）：GETok-R1 均分 72.7，登顶同类方法",
+          "desc": "切换 SFT 与 RL 组，点击模型行展开 5 个子集详细得分",
           "componentId": "g10-res"
         },
         {
           "kind": "module",
           "id": "m11",
-          "title": "严格标准下定位更准：比底座高 1.9",
-          "desc": "切换宽松和严格两种判对标准",
+          "title": "指代定位（REC）：标准越严优势越大，Acc@0.8 领先 1.9",
+          "desc": "切换 Acc@0.5 与 Acc@0.8，看偏移词元在高精度下的拉分效应",
           "componentId": "g11-rec"
         },
         {
           "kind": "module",
           "id": "m12",
-          "title": "32 × 32 加偏移词，比 64 × 64 更准也更省",
-          "desc": "切换四种格子设置",
+          "title": "帕累托前沿：32×32 + 偏移词在精度与 token 成本上完胜 64×64",
+          "desc": "点击散点气泡，直观比较四种分辨率配置的精度、词表与序列长度",
           "componentId": "g12-resolution"
         },
         {
           "kind": "module",
           "id": "m13",
-          "title": "换到自动驾驶，同一套词也能指出路牌和车道",
-          "desc": "选择一项驾驶任务",
+          "title": "自动驾驶落地：7 项视觉理解全线涨点，车道线召回大幅提升",
+          "desc": "点击 7 项任务哑铃图中的任意行，同时对照车道线 F1 提升",
           "componentId": "g13-drive"
+        },
+        {
+          "kind": "module",
+          "id": "m14",
+          "title": "全篇复盘：五步闭环与两题随堂直觉自测",
+          "desc": "点选五步链路或切换随堂自测，检验对 GETok 的核心理解",
+          "componentId": "g14-summary"
         }
       ],
       "scenes": [
         {
           "id": "g10-res",
-          "title": "分割任务上，强化学习版平均 72.7，同类最高",
-          "goal": "监督训练版已超过底座模型；强化学习版在推理分割和 RefCOCO 系列上平均最高。偏移词在两种训练下都有贡献。",
-          "summary": "RES：SFT 68.2，RL 72.7；偏移词 +1.0 / +1.5",
-          "interaction": "切换监督训练与强化学习",
-          "next": "框的定位准不准？看指代定位任务。",
-          "notes": "依据：表 1：SFT 组 LISA 64.2、Qwen2.5-VL-7B 65.7、GETok-SFT-grid 67.2、GETok-SFT 68.2（ReasonSeg val/test 与 RefCOCO 八个划分共 10 列平均）；RL 组 Seg-Zero 69.8、SAM-R1 70.2、VisionReasoner 70.7、GETok-R1-grid 71.2、GETok-R1 72.7（ReasonSeg val/test、refCOCO/+/g val 共 5 列平均）。§4.2：RL 比 SFT +4.5，偏移词 SFT +1.0、RL +1.5。两组平均所用列不同。",
+          "title": "指代分割（RES）：GETok-R1 均分 72.7，登顶同类方法",
+          "goal": "无论 SFT 还是 RL，GETok 均领先底座与同类强基线；且加入偏移精修后，两组分别再稳涨 +1.0 与 +1.5。",
+          "summary": "SFT 均分 68.2，RL 均分 72.7；偏移精修稳定贡献 +1.0 / +1.5",
+          "interaction": "切换 SFT / RL 分组，点击左侧任意模型查看各基准拆分得分",
+          "next": "分割表现突出，再看纯方框定位任务（REC）在严格阈值下的差距。",
+          "notes": "出处：表 1（SFT 组 10 列平均，RL 组 5 列平均）：SFT 组 Qwen2.5-VL 65.7 → GETok-SFT-grid 67.2 → GETok-SFT 68.2；RL 组 VisionReasoner 70.7 → GETok-R1-grid 71.2 → GETok-R1 72.7。",
           "componentId": "g10-res",
           "moduleId": "m10",
           "thumbnail": "./thumbnails/g10-res.jpg"
         },
         {
           "id": "g11-rec",
-          "title": "严格标准下定位更准：比底座高 1.9",
-          "goal": "按“重合 ≥ 0.5”判对，大家都在 87 分上下；按“重合 ≥ 0.8”判对，GETok 的优势更明显。",
-          "summary": "REC：Acc@0.5 +1.6，Acc@0.8 +1.9",
-          "interaction": "切换宽松和严格两种判对标准",
-          "next": "格子到底该切多细？",
-          "notes": "依据：表 2（RefCOCO/+/g 八个划分平均）：Acc@0.5 Shikra 82.9、Ferret 83.9、ClawMachineX 86.8、Qwen2.5-VL-7B 86.6、GETok-SFT-grid 87.8、GETok-SFT 88.2；Acc@0.8 Qwen2.5-VL-7B 70.9、GETok-SFT-grid 71.8、GETok-SFT 72.8。§4.2：RefCOCO 表达较简单，RL 提升空间较小。",
+          "title": "指代定位（REC）：标准越严优势越大，Acc@0.8 领先 1.9",
+          "goal": "在宽松的 Acc@0.5 下各模型咬得很紧；一旦切到要求高精度的 Acc@0.8，GETok 领先底座 1.9 分，其中偏移词元独揽 +1.0。",
+          "summary": "RefCOCO 系列 8 划分均值：Acc@0.5 +1.6，严格标准 Acc@0.8 +1.9",
+          "interaction": "切换宽松（IoU≥0.5）与严格（IoU≥0.8）标准，对比涨幅变化",
+          "next": "为什么选 32×32 配偏移词，而不是直接把网格切到 64×64？看帕累托散点。",
+          "notes": "出处：表 2（RefCOCO/+/g 8 划分均值）：Acc@0.5 Qwen2.5-VL-7B 86.6 → GETok-SFT 88.2；Acc@0.8 70.9 → GETok-grid 71.8 → GETok-SFT 72.8。",
           "componentId": "g11-rec",
           "moduleId": "m11",
           "thumbnail": "./thumbnails/g11-rec.jpg"
         },
         {
           "id": "g12-resolution",
-          "title": "32 × 32 加偏移词，比 64 × 64 更准也更省",
-          "goal": "16 × 16 太粗，64 × 64 词表太大；32 × 32 加 10 个偏移词，准确率最高，每个轮廓写的词也少。",
-          "summary": "格子大小的取舍：32 × 32 + 偏移词最好",
-          "interaction": "切换四种格子设置",
-          "next": "这套词能不能用到真实场景？",
-          "notes": "依据：表 3：16×16 REC 68.9、RES 66.2、每掩码 5.2 词；64×64 71.2/67.1/14.6；32×32 70.9/67.2/8.7；32×32 + offset 72.6/68.2/9.2。§4.3：偏移词只加 10 个词，胜过把分辨率翻倍。新加词数按 n² 计算（偏移版为 1024 + 10）。",
+          "title": "帕累托前沿：32×32 + 偏移词在精度与 token 成本上完胜 64×64",
+          "goal": "把四种网格方案画在“每掩码 token 数 × 严格定位精度”二维平面上：32×32 + 10 偏移词以四分之一的词表、更短序列拿下了最高精度。",
+          "summary": "32×32 + 偏移词以 1034 词表、9.2 token/掩码击败 64×64（4096 词表、14.6 token）",
+          "interaction": "点击散点图中的任意气泡，对比词表开销、序列长度与双任务精度",
+          "next": "走出通用学术基准，这套空间词表放到真实自动驾驶场景好不好用？",
+          "notes": "出处：表 3：16×16（256 词 / 5.2 token / REC 68.9 / RES 66.2）；32×32（1024 / 8.7 / 70.9 / 67.2）；64×64（4096 / 14.6 / 71.2 / 67.1）；32×32+offset（1034 / 9.2 / 72.6 / 68.2）。",
           "componentId": "g12-resolution",
           "moduleId": "m12",
           "thumbnail": "./thumbnails/g12-resolution.jpg"
         },
         {
           "id": "g13-drive",
-          "title": "换到自动驾驶，同一套词也能指出路牌和车道",
-          "goal": "用格子词指出要问的区域，比在图上画框的提示更准：交通标志颜色识别提高 12.24，车道线召回率提高 0.18。",
-          "summary": "驾驶场景：七项任务全部提升",
-          "interaction": "选择一项驾驶任务",
-          "next": "最后把整条思路串起来。",
-          "notes": "依据：§4.4 与表 4：静态障碍物分类 81.69 → 89.64，可见状态 90.60 → 93.49；道路阻塞 86.07 → 87.25，路面 95.46 → 95.68，车流密度 84.31 → 86.39；交通标志颜色 71.43 → 83.67，可见状态 63.27 → 67.35。表 5 车道线：坐标法 0.49/0.47/0.48，GETok 0.52/0.65/0.58。数据为作者的内部驾驶数据集。",
+          "title": "自动驾驶落地：7 项视觉理解全线涨点，车道线召回大幅提升",
+          "goal": "在自动驾驶内部评测中，用 GETok 词元替代画框视觉提示，7 项理解任务全部提升（交通标志颜色 +12.24），车道线召回从 0.47 跃至 0.65。",
+          "summary": "7 项驾驶理解任务全面领先，车道线折线检测 F1 从 0.48 升至 0.58",
+          "interaction": "在左侧 7 项任务哑铃图上点击任意行，右侧同步对照车道线指标",
+          "next": "最后用五步闭环收束全篇，并可做两题随堂自测。",
+          "notes": "出处：§4.4、表 4 与表 5（作者内部驾驶数据集）：交通标志颜色 71.43→83.67（+12.24），静态障碍物分类 81.69→89.64；车道线 P/R/F1 从 0.49/0.47/0.48 提升至 0.52/0.65/0.58。",
           "componentId": "g13-drive",
           "moduleId": "m13",
           "thumbnail": "./thumbnails/g13-drive.jpg"
-        }
-      ]
-    },
-    {
-      "kind": "chapter",
-      "id": "chap-6",
-      "title": "总结",
-      "modules": [
-        {
-          "kind": "module",
-          "id": "m14",
-          "title": "总结：给大模型一张棋盘，先落子，再挪半格",
-          "desc": "点五个步骤查看",
-          "componentId": "g14-summary"
-        }
-      ],
-      "scenes": [
+        },
         {
           "id": "g14-summary",
-          "title": "总结：给大模型一张棋盘，先落子，再挪半格",
-          "goal": "从“位置不好写”出发，GETok 用格子词统一各种定位格式，用偏移词做修正，再用两步强化学习提升，各项测试都有提升。",
-          "summary": "问题、网格词、偏移词、训练、效果五步",
-          "interaction": "点五个步骤查看",
+          "title": "全篇复盘：五步闭环与两题随堂直觉自测",
+          "goal": "回顾 GETok 如何用“二维网格词表 + 偏移自修正 + 两阶段 GRPO”打通统一空间定位，右侧可切换两道直觉小测验。",
+          "summary": "五步核心脉络 + 使用边界 + 两题随堂自测",
+          "interaction": "点击左侧五步闭环或切换“随堂自测”答题",
           "next": "",
-          "notes": "“棋盘、落子、挪半格”是本教程的比喻。注意事项：轮廓由现成 SAM 生成（图 7(a) 提到与低质量标注的差异）；RL 只在 REC、RES、推理分割上评测（§4.1）；驾驶数据为内部数据（§4.4）。论文没有单独的局限章节，这几点是本教程的归纳。",
+          "notes": "使用边界归纳：精细掩码仍依赖现成 SAM（图 7a）；RL 仅在 REC/RES/推理分割上验证（§4.1）；驾驶测试集为内部数据（§4.4）。",
           "componentId": "g14-summary",
           "moduleId": "m14",
           "thumbnail": "./thumbnails/g14-summary.jpg"

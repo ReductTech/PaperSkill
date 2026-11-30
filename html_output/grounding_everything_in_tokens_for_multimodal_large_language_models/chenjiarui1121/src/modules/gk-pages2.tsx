@@ -2,9 +2,8 @@ import React, { useMemo, useState } from 'react';
 import type { WidgetProps } from './registry';
 import { Bird, C, CELL, Dot, N, PARTS, Tok, cellCenter, cellOf, inBird, inShape, iouWithBird } from './gk-kit';
 
-/* ---------------- g05: greedy mask-to-token conversion ---------------- */
+/* ---------------- g05: greedy mask-to-token conversion + live IoU sparkline ---------------- */
 export function G05Greedy(_: WidgetProps) {
-  // Each part = one SAM proposal triggered by one grid point. Sort by IoU with the bird mask, then add greedily.
   const order = useMemo(() => PARTS.map(p => ({ p, iou: iouWithBird([p.id]) })).sort((a, b) => b.iou - a.iou), []);
   const steps = useMemo(() => {
     const out: { id: string; zh: string; take: boolean; after: number }[] = [];
@@ -17,58 +16,82 @@ export function G05Greedy(_: WidgetProps) {
     }
     return out;
   }, [order]);
-  const [k, setK] = useState(0);
+  const [k, setK] = useState(2);
   const done = steps.slice(0, k);
   const chosen = done.filter(s => s.take).map(s => s.id);
   const cur = done.length ? done[done.length - 1] : null;
+  const sx = (i: number) => 40 + (i / steps.length) * 520;
+  const sy = (v: number) => 136 - v * 112;
+  const poly = ['40,136', ...done.map((s, idx) => `${sx(idx + 1).toFixed(1)},${sy(s.after).toFixed(1)}`)].join(' ');
+
   return <div className="ld-page ld-split">
-    <Bird size={600} grid label="贪心地挑选格子，用分割结果拼出小鸟" highlight={chosen}>
-      {done.map(s => { const p = PARTS.find(x => x.id === s.id)!; const [r, c] = cellOf(p.seed[0], p.seed[1]); const [x, y] = cellCenter(r, c);
-        return <Dot key={s.id} x={x} y={y} color={s.take ? C.green : '#aab4c3'} r={s.take ? 18 : 13} />; })}
+    <Bird size={600} grid label="贪心挑选最少格点拼出目标掩码" highlight={chosen}>
+      {done.map(s => {
+        const p = PARTS.find(x => x.id === s.id)!; const [r, c] = cellOf(p.seed[0], p.seed[1]); const [x, y] = cellCenter(r, c);
+        return <Dot key={s.id} x={x} y={y} color={s.take ? C.green : '#aab4c3'} r={s.take ? 18 : 13} />;
+      })}
     </Bird>
     <div className="ld-col">
-      <p className="ld-text">训练数据里的分割答案是一整块轮廓，要先把它换成几个格子词。作者把每个格子点交给 SAM，各得到一块候选区域，再<b>贪心地</b>挑：按和答案的重合度从高到低试，加上后重合度变高才留下。</p>
       <div className="ld-row">
-        <button className="ld-btn" disabled={k === 0} onClick={() => setK(0)}>重来</button>
-        <button className="ld-btn ld-btn-main" disabled={k === steps.length} onClick={() => setK(k + 1)}>试下一块</button>
+        <button className="ld-btn" disabled={k === 0} onClick={() => setK(0)}>重置</button>
+        <button className="ld-btn ld-btn-main" disabled={k === steps.length} onClick={() => setK(k + 1)}>试下一个候选格点 ({k}/{steps.length})</button>
+        <button className="ld-chip" onClick={() => setK(steps.length)}>一步到位</button>
+      </div>
+      <div className="ld-card">
+        <div className="ld-row" style={{ justifyContent: 'space-between' }}>
+          <b>并集 IoU 阶梯爬升曲线</b>
+          <span className="ld-badge is-good">当前 IoU：{cur ? cur.after.toFixed(2) : '0.00'}</span>
+        </div>
+        <svg viewBox="0 0 600 160" width="600" height="160" role="img" aria-label="贪心步骤与并集 IoU 曲线">
+          <line x1="40" y1="136" x2="570" y2="136" stroke={C.line} strokeWidth="2" />
+          <polyline points={poly} fill="none" stroke={C.green} strokeWidth="5" strokeLinecap="round" />
+          {done.map((s, idx) => <circle key={s.id} cx={sx(idx + 1)} cy={sy(s.after)} r="8" fill={s.take ? C.green : '#aab4c3'} stroke="#fff" strokeWidth="2" />)}
+        </svg>
       </div>
       <p className={`ld-feedback ${!cur ? 'is-info' : cur.take ? 'is-good' : 'is-bad'}`} aria-live="polite">
-        {!cur ? '点“试下一块”开始。' : cur.take ? `加上“${cur.zh}”，重合度升到 ${cur.after.toFixed(2)}，留下这个格子。`
-          : `加上“${cur.zh}”不能让重合度变高（${cur.id === 'wing' ? '翅膀已经被身体盖住了' : '它不属于小鸟'}），不要。`}
+        {!cur ? '点击按钮按 IoU 降序试探候选格点。' : cur.take ? `加入「${cur.zh}」推高并集 IoU 至 ${cur.after.toFixed(2)}，保留该 grid token。`
+          : `加入「${cur.zh}」未带来 IoU 增益（${cur.id === 'wing' ? '已被身体掩码覆盖' : '属于干扰物'}），直接舍弃。`}
       </p>
-      <p className="ld-text">留下的格子词：{chosen.length ? chosen.map(id => { const p = PARTS.find(x => x.id === id)!; const [r, c] = cellOf(p.seed[0], p.seed[1]); return <Tok key={id} tone="green">&lt;grid{r},{c}&gt;</Tok>; }) : '（还没有）'}</p>
-      <p className="ld-text ld-muted">这一步不需要训练，全自动，所以能把大量分割数据转成训练用的格子词。</p>
+      <p className="ld-small">最终序列：{chosen.length ? chosen.map(id => { const p = PARTS.find(x => x.id === id)!; const [r, c] = cellOf(p.seed[0], p.seed[1]); return <Tok key={id} tone="green">&lt;grid{r},{c}&gt;</Tok>; }) : '（空）'}</p>
     </div>
   </div>;
 }
 
-/* ---------------- g06: offset tokens ---------------- */
-const OFFS: [number, number][] = [[-1, -1], [-1, 0], [-1, 1], [0, -1], [0, 0], [0, 1], [1, -1], [1, 0], [1, 1]];
+/* ---------------- g06: offset D-pad ---------------- */
+const OFFS: [number, number, string][] = [
+  [-1, -1, '↖'], [-1, 0, '↑'], [-1, 1, '↗'],
+  [0, -1, '←'], [0, 0, '●'], [0, 1, '→'],
+  [1, -1, '↙'], [1, 0, '↓'], [1, 1, '↘'],
+];
 export function G06Offset(_: WidgetProps) {
-  const [off, setOff] = useState<[number, number] | 'del'>([0, 0]);
+  const [off, setOff] = useState<[number, number] | 'del'>([0, 1]);
   const base: [number, number] = [5, 9];
   const [bx, by] = cellCenter(base[0], base[1]);
   const half = CELL / 2;
   const pos = off === 'del' ? null : [bx + off[1] * half, by + off[0] * half];
   return <div className="ld-page ld-split">
-    <Bird size={600} grid label="一个格子点和它的九种偏移">
+    <Bird size={600} grid label="单个格点与 9 种半格偏移 + 删除操作">
       {OFFS.map(([du, dv]) => <circle key={`${du}${dv}`} cx={bx + dv * half} cy={by + du * half} r="9" fill="none" stroke={C.blue} strokeWidth="3" />)}
       <Dot x={bx} y={by} color={C.red} r={14} />
       {pos && <><line x1={bx} y1={by} x2={pos[0]} y2={pos[1]} stroke={C.blue} strokeWidth="6" /><Dot x={pos[0]} y={pos[1]} color={C.green} r={16} /></>}
       {off === 'del' && <g stroke={C.red} strokeWidth="8"><line x1={bx - 26} y1={by - 26} x2={bx + 26} y2={by + 26} /><line x1={bx + 26} y1={by - 26} x2={bx - 26} y2={by + 26} /></g>}
     </Bird>
     <div className="ld-col">
-      <p className="ld-text">格子越细越准，可 32 × 32 换成 64 × 64，词表要从 1024 个涨到 4096 个。GETok 改用<b>偏移词</b>：让红点往八个方向挪半格，或者删掉它。点一个按钮试试：</p>
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 170px)', gap: 8 }}>
-        {OFFS.map(([du, dv]) => <button key={`${du}${dv}`} style={{ fontSize: 22, padding: '2px 8px' }} className={`ld-chip ${off !== 'del' && off[0] === du && off[1] === dv ? 'is-on' : ''}`} onClick={() => setOff([du, dv])}>&lt;OFF{dv},{du}&gt;</button>)}
+      <div className="ld-row ld-wrap">
+        <span className="ld-badge is-good">新增词表：仅 +10</span>
+        <span className="ld-badge is-info">有效精度：等效 64 × 64</span>
       </div>
-      <button className={`ld-chip ${off === 'del' ? 'is-on' : ''}`} style={{ width: 526 }} onClick={() => setOff('del')}>&lt;DELETE&gt;（删掉这个点）</button>
-      <p className="ld-feedback is-good">一共只加 9 个偏移词和 1 个删除词。1024 + 10 个词，就能达到 64 × 64 的精度，比直接加 3072 个格子词省得多。</p>
+      <p className="ld-small ld-muted">操作 3×3 偏移方向盘或删除键，看粗定位红点如何微调半格：</p>
+      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 8 }}>
+        {OFFS.map(([du, dv, arrow]) => <button key={`${du}${dv}`} style={{ fontSize: 20, padding: '4px 8px' }} className={`ld-chip ${off !== 'del' && off[0] === du && off[1] === dv ? 'is-on' : ''}`} onClick={() => setOff([du, dv])}>{arrow} &lt;OFF{dv},{du}&gt;</button>)}
+      </div>
+      <button className={`ld-chip ${off === 'del' ? 'is-on' : ''}`} onClick={() => setOff('del')}>✕ &lt;DELETE&gt;（剔除错误提议点）</button>
+      <p className="ld-feedback is-good">32×32（1024 词）+ 10 个偏移/删除词 = 1034 词，就能达到 64×64（4096 词）的空间分辨率，省下 3062 个新词槽位。</p>
     </div>
   </div>;
 }
 
-/* ---------------- g07: propose and refine ---------------- */
+/* ---------------- g07: propose and refine (clickable point inspector) ---------------- */
 type Region = 'inside' | 'ring' | 'far' | 'hard';
 const WORM = PARTS.find(p => p.id === 'worm')!;
 function classify(r: number, c: number): { region: Region; off: [number, number] | 'del' } {
@@ -88,8 +111,10 @@ function nearest(region: Region, x: number, y: number): [number, number] {
   }
   return best;
 }
+
 export function G07Refine(_: WidgetProps) {
-  const [refined, setRefined] = useState(false);
+  const [refined, setRefined] = useState(true);
+  const [selIdx, setSelIdx] = useState<number>(3);
   const half = CELL / 2;
   const pts = useMemo(() => [
     nearest('inside', 470, 480), nearest('inside', 655, 360), nearest('inside', 240, 450),
@@ -102,56 +127,70 @@ export function G07Refine(_: WidgetProps) {
   const hit0 = pts.filter(p => inBird(p.x, p.y)).length;
   const kept = pts.filter(p => p.fx !== null);
   const hit1 = kept.filter(p => inBird(p.fx!, p.fy!)).length;
+  const cur = pts[selIdx];
+  const tokStr = cur.off === 'del' ? '<DELETE>' : `<OFF${cur.off[1]},${cur.off[0]}>`;
+
   return <div className="ld-page ld-split">
-    <Bird size={600} grid label="先用格子词粗定位，再用偏移词修正">
-      {pts.map((p, i) => <g key={i}>
-        <Dot x={p.x} y={p.y} color={refined ? 'rgba(196,63,82,.45)' : C.red} r={15} />
-        {refined && p.fx !== null && (p.fx !== p.x || p.fy !== p.y) && <line x1={p.x} y1={p.y} x2={p.fx} y2={p.fy!} stroke={C.blue} strokeWidth="6" />}
-        {refined && p.fx !== null && <Dot x={p.fx} y={p.fy!} color={C.green} r={15} />}
-        {refined && p.fx === null && <g stroke={C.red} strokeWidth="7"><line x1={p.x - 22} y1={p.y - 22} x2={p.x + 22} y2={p.y + 22} /><line x1={p.x + 22} y1={p.y - 22} x2={p.x - 22} y2={p.y + 22} /></g>}
-      </g>)}
+    <Bird size={600} grid label="第一轮粗定位与第二轮偏移自修正，点击任意点查看指令">
+      {pts.map((p, i) => {
+        const active = i === selIdx;
+        return <g key={i} className="ld-click" onClick={() => setSelIdx(i)}>
+          <Dot x={p.x} y={p.y} color={refined ? 'rgba(196,63,82,.45)' : C.red} r={active ? 20 : 15} />
+          {refined && p.fx !== null && (p.fx !== p.x || p.fy !== p.y) && <line x1={p.x} y1={p.y} x2={p.fx} y2={p.fy!} stroke={C.blue} strokeWidth={active ? 9 : 6} />}
+          {refined && p.fx !== null && <Dot x={p.fx} y={p.fy!} color={C.green} r={active ? 20 : 15} />}
+          {refined && p.fx === null && <g stroke={C.red} strokeWidth={active ? 9 : 7}><line x1={p.x - 22} y1={p.y - 22} x2={p.x + 22} y2={p.y + 22} /><line x1={p.x + 22} y1={p.y - 22} x2={p.x - 22} y2={p.y + 22} /></g>}
+        </g>;
+      })}
     </Bird>
     <div className="ld-col">
-      <p className="ld-text">第一轮，模型用格子词说出 7 个点（红色）：有的在鸟身上，有的落在边缘外，有的落错了地方。第二轮，模型回头检查自己的答案，给每个点配一个偏移词：</p>
       <div className="ld-row">
-        <button className={`ld-btn ${refined ? '' : 'ld-btn-main'}`} onClick={() => setRefined(false)}>第一轮：粗定位</button>
-        <button className={`ld-btn ${refined ? 'ld-btn-main' : ''}`} onClick={() => setRefined(true)}>第二轮：用偏移词修正</button>
+        <button className={`ld-btn ${refined ? '' : 'ld-btn-main'}`} onClick={() => setRefined(false)}>第 1 轮：粗提议 ({hit0}/{pts.length} 命中)</button>
+        <button className={`ld-btn ${refined ? 'ld-btn-main' : ''}`} onClick={() => setRefined(true)}>第 2 轮：自修正 ({hit1}/{kept.length} 命中)</button>
+      </div>
+      <div className="ld-card is-active">
+        <div className="ld-row" style={{ justifyContent: 'space-between' }}>
+          <b>点 #{selIdx + 1}（点击左图切换点）</b>
+          <Tok tone={cur.off === 'del' ? 'blue' : 'green'}>{tokStr}</Tok>
+        </div>
+        <span className="ld-small ld-muted">
+          初始落点 &lt;grid{cur.r},{cur.c}&gt; → {cur.off === 'del' ? '远离目标，第二轮直接用 <DELETE> 剔除。' : (cur.off[0] === 0 && cur.off[1] === 0) ? '已在目标内部，保持原位不动。' : '紧贴边界外侧，沿偏移向量向内拉半格落入目标！'}
+        </span>
       </div>
       <p className={`ld-feedback ${refined ? 'is-good' : 'is-bad'}`} aria-live="polite">{refined
-        ? `挪准了 ${kept.filter(p => p.fx !== p.x || p.fy !== p.y).length} 个，删掉了 ${pts.length - kept.length} 个，留下的 ${kept.length} 个点中有 ${hit1} 个落在小鸟身上。`
-        : `只有 ${hit0}/${pts.length} 个点落在小鸟身上，交给 SAM 会画出错误的轮廓。`}</p>
-      <p className="ld-text">修正写在模型自己的回答里，例如 <Tok>&lt;offset&gt;&lt;seg&gt;&lt;OFF0,0&gt;&lt;OFF0,1&gt;…&lt;DELETE&gt;&lt;/seg&gt;&lt;/offset&gt;</Tok>：一次说不准，可以再改。</p>
+        ? `拉回 ${kept.filter(p => p.fx !== p.x || p.fy !== p.y).length} 个边缘点、删掉 ${pts.length - kept.length} 个背景错点，前景命中率从 ${Math.round((hit0 / pts.length) * 100)}% 跃升至 100%！`
+        : `第一轮粗定位只有 ${hit0}/${pts.length} 个点落在鸟身上，直接送进 SAM 会切出大片背景噪声。`}</p>
     </div>
   </div>;
 }
 
 /* ---------------- g08: four regions for offset training data ---------------- */
-const RNAME: Record<Region, string> = { inside: '内部', ring: '边缘外侧', far: '远处', hard: '难删的点' };
+const RNAME: Record<Region, string> = { inside: 'Inside（目标内部）', ring: 'Ring（边界外环）', far: 'Far（远处背景）', hard: 'Hard-Delete（混淆难点）' };
 const RCOL: Record<Region, string> = { inside: C.green, ring: C.blue, far: '#9aa5b8', hard: C.red };
 export function G08Regions(_: WidgetProps) {
   const [cell, setCell] = useState<[number, number]>([6, 3]);
   const res = classify(cell[0], cell[1]);
   const [x, y] = cellCenter(cell[0], cell[1]);
   const all = useMemo(() => { const m: Region[][] = []; for (let r = 0; r < N; r++) { m.push([]); for (let c = 0; c < N; c++) m[r].push(classify(r, c).region); } return m; }, []);
-  const [show, setShow] = useState(false);
+  const [show, setShow] = useState(true);
   return <div className="ld-page ld-split">
-    <Bird size={600} grid label="点一个格子，看它在训练数据里该配哪个偏移词" onCell={(r, c) => setCell([r, c])}>
-      {show && all.map((row, r) => row.map((g, c) => g !== 'far' ? <rect key={`${r}-${c}`} x={c * CELL + 4} y={r * CELL + 4} width={CELL - 8} height={CELL - 8} fill={RCOL[g]} opacity=".35" /> : null))}
+    <Bird size={600} grid label="点击网格查看四类区域对应的偏移监督标签" onCell={(r, c) => setCell([r, c])}>
+      {show && all.map((row, r) => row.map((g, c) => g !== 'far' ? <rect key={`${r}-${c}`} x={c * CELL + 4} y={r * CELL + 4} width={CELL - 8} height={CELL - 8} fill={RCOL[g]} opacity=".34" /> : null))}
       <rect x={cell[1] * CELL} y={cell[0] * CELL} width={CELL} height={CELL} fill="none" stroke={RCOL[res.region]} strokeWidth="7" />
       <Dot x={x} y={y} color={RCOL[res.region]} r={14} />
     </Bird>
     <div className="ld-col">
-      <p className="ld-text">偏移词也需要训练数据。作者按格子点和物体边界的远近，把它分成四类，每类配一个标准答案。点图上的格子：</p>
-      <p className="ld-em" style={{ color: RCOL[res.region] }} aria-live="polite">{RNAME[res.region]} → {res.off === 'del' ? '<DELETE>' : `<OFF${res.off[1]},${res.off[0]}>`}</p>
-      <p className="ld-text">{{
-        inside: '在物体内部、位置稳定：不用动。',
-        ring: '紧贴物体边界的外侧：往物体方向挪半格。',
-        far: '离物体很远：删掉。',
-        hard: '靠近容易混淆的东西（这里是虫子）：也要删掉。',
+      <label className="ld-check ld-text"><input type="checkbox" checked={show} onChange={() => setShow(!show)} />显示全图四类区域分层热力图</label>
+      <div className="ld-card is-active">
+        <span className="ld-small ld-muted">当前选中格点 &lt;grid{cell[0]},{cell[1]}&gt;</span>
+        <p className="ld-h" style={{ color: RCOL[res.region] }} aria-live="polite">{RNAME[res.region]} → {res.off === 'del' ? '<DELETE>' : `<OFF${res.off[1]},${res.off[0]}>`}</p>
+      </div>
+      <p className="ld-feedback is-info">{{
+        inside: '落在目标内部：监督标签为 <OFF0,0>，教模型“已经对了就别乱动”。',
+        ring: '紧贴边界外侧一圈：监督指向目标内部的非零偏移，专治边界微偏。',
+        far: '远离目标的背景区：直接标为 <DELETE>，学会主动剔除错点。',
+        hard: '紧邻干扰物（此处为虫子）：作为 Hard-Delete 难例，防止模型把邻近物体并进来。',
       }[res.region]}</p>
-      <label className="ld-check ld-text"><input type="checkbox" checked={show} onChange={() => setShow(!show)} />显示全部格子的分类</label>
-      <p className="ld-text ld-muted">训练时多采“内部”和“边缘外侧”这两类，因为修正主要发生在边界附近。</p>
+      <p className="ld-small ld-muted">训练采样特意偏向 Inside 与 Ring 两类，因为精修决策主要发生在边界附近。</p>
     </div>
   </div>;
 }
-
