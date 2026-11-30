@@ -1,0 +1,105 @@
+{
+  "title": "Search-R1：用强化学习学会边推理边检索",
+  "pages": [
+    {
+      "id": "gap",
+      "chapterId": "chap-1",
+      "title": "一次检索，够用吗？",
+      "goal": "第一跳只能找到作者时，要怎样补齐出生地？",
+      "summary": "第一跳只能找到作者时，要怎样补齐出生地？",
+      "interaction": "第一跳只能找到作者时，要怎样补齐出生地？",
+      "next": "",
+      "snippet": "§3.2。固定档案只是教学示例。传统一次性 RAG 不一定缺证据，关键区别在于能否根据中间发现发起新查询。"
+    },
+    {
+      "id": "rollout",
+      "chapterId": "chap-1",
+      "title": "一条多轮 rollout 如何形成？",
+      "goal": "分清模型生成和检索环境写回的内容。",
+      "summary": "分清模型生成和检索环境写回的内容。",
+      "interaction": "分清模型生成和检索环境写回的内容。",
+      "next": "",
+      "snippet": "§3.2、算法 1、表 1。模型生成查询，系统解析闭合标签并检索，返回写入 information。演示省略中间部分 think 文本。达到行动上限或输出最终答案时停止。"
+    },
+    {
+      "id": "query",
+      "chapterId": "chap-1",
+      "title": "下一次搜索该搜什么？",
+      "goal": "已知作者后，比较两个不同查询的证据增量。",
+      "summary": "已知作者后，比较两个不同查询的证据增量。",
+      "interaction": "已知作者后，比较两个不同查询的证据增量。",
+      "next": "",
+      "snippet": "§3.2、§4.3。教学映射是固定的。正式实验使用 E5、2018 Wikipedia，每次返回 3 段，默认最大行动预算 4。"
+    },
+    {
+      "id": "reward",
+      "chapterId": "chap-2",
+      "title": "只给最终答案奖励，能学到什么？",
+      "goal": "切换答案，看二元结果奖励如何变化。",
+      "summary": "切换答案，看二元结果奖励如何变化。",
+      "interaction": "切换答案，看二元结果奖励如何变化。",
+      "next": "",
+      "snippet": "§3.1、附录 B：采用 Exact Match 计算结果奖励。演示答案与别名集合是简化的；同分轨迹可以有不同的证据质量。"
+    },
+    {
+      "id": "mask",
+      "chapterId": "chap-2",
+      "title": "检索内容进入上下文，为什么要掩码？",
+      "goal": "切换掩码，检查哪些位置直接贡献策略目标。",
+      "summary": "切换掩码，检查哪些位置直接贡献策略目标。",
+      "interaction": "切换掩码，检查哪些位置直接贡献策略目标。",
+      "next": "",
+      "snippet": "§3.1 式 2、3。I(yₜ) 对模型生成取 1、对外部检索取 0。检索内容仍给后续模型作为条件。演示块代表示例位置，实际掩码按 token。"
+    },
+    {
+      "id": "optimizers",
+      "chapterId": "chap-2",
+      "title": "PPO 和 GRPO 如何分配优势？",
+      "goal": "比较价值函数与同题组内相对奖励。",
+      "summary": "比较价值函数与同题组内相对奖励。",
+      "interaction": "比较价值函数与同题组内相对奖励。",
+      "next": "",
+      "snippet": "§3.1 式 2、3。PPO 用价值模型与 GAE；GRPO 用组内相对奖励估计优势。均值示例帮助理解正负方向，未复现完整 GRPO 损失。"
+    },
+    {
+      "id": "results",
+      "chapterId": "chap-3",
+      "title": "Search-R1 在七个数据集上得多少分？",
+      "goal": "切换数据集，对照四个 7B 组实验条件。",
+      "summary": "切换数据集，对照四个 7B 组实验条件。",
+      "interaction": "切换数据集，对照四个 7B 组实验条件。",
+      "next": "",
+      "snippet": "§4、表 2。训练集合并 NQ 与 HotpotQA，二者属于域内。7B Search-R1-base 平均 EM 43.1%，对照 R1-base 27.6%、RAG 30.4%、拒绝采样 34.8%。"
+    },
+    {
+      "id": "mask-evidence",
+      "chapterId": "chap-3",
+      "title": "掩码消融能说明什么？",
+      "goal": "比较同一实验设置下有无掩码的 EM。",
+      "summary": "比较同一实验设置下有无掩码的 EM。",
+      "interaction": "比较同一实验设置下有无掩码的 EM。",
+      "next": "",
+      "snippet": "§5（参见表 4）。表 4 平均 EM 为 43.1% 对 34.3%，差 8.8 个百分点。结果对应论文设置。"
+    },
+    {
+      "id": "algorithm-evidence",
+      "chapterId": "chap-3",
+      "title": "PPO 一定比 GRPO 好吗？",
+      "goal": "切换基座和规模核对表 3。",
+      "summary": "切换基座和规模核对表 3。",
+      "interaction": "切换基座和规模核对表 3。",
+      "next": "",
+      "snippet": "§5.1、表 3。7B Base 下 PPO 更高，7B Instruct 与列出的 3B 比较中 GRPO 更高。均为七项平均 EM。"
+    },
+    {
+      "id": "limits",
+      "chapterId": "chap-3",
+      "title": "检索没补齐时，可以相信最后答案吗？",
+      "goal": "改变返回结果与预算，观察证据何时中断。",
+      "summary": "改变返回结果与预算，观察证据何时中断。",
+      "interaction": "改变返回结果与预算，观察证据何时中断。",
+      "next": "",
+      "snippet": "§3.2、§4.3。这里的证据门槛与弃权为应用讨论。原论文 EM 不直接衡量检索轨迹可信度，不等同于弃权评测。"
+    }
+  ]
+}
