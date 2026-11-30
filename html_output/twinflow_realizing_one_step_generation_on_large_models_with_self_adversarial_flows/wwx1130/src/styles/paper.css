@@ -1,0 +1,334 @@
+/* Paper-specific styles for the TwinFlow tutorial (mirror-rehearsal theme).
+   Framework styles live in components.css / presentation.css and are not edited here.
+   Semantic color roles stay as defined in tokens.css:
+   --blue = guidance/current, --green = paper method/success, --red = failure/old,
+   --orange = user-controlled emphasis, --purple = auxiliary mechanism. */
+
+:root {
+  --paper-floor: #f3ecdf;
+  --paper-floor-deep: #e2d2b6;
+  --paper-mirror: #dce8f0;
+  --paper-mirror-line: #9fb6c6;
+  --paper-chalk: #21324a;
+
+  /* Mirrors the hero cover widget to match the shared cover panel background. */
+  --paper-gate: #e6dfc9;
+}
+
+/* ---------- shared scene grammar ---------- */
+
+.tf-split { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: 22px; }
+.tf-split-wide { grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); }
+
+.tf-scene {
+  position: relative;
+  min-width: 0;
+  min-height: 0;
+  border-radius: 26px;
+  background: var(--paper-floor);
+  overflow: hidden;
+}
+.tf-scene > svg { display: block; width: 100%; height: 100%; }
+
+.tf-scene-hint {
+  position: absolute;
+  left: 24px;
+  right: 24px;
+  bottom: 18px;
+  padding: 8px 18px;
+  border-radius: 12px;
+  background: #fffdf6ed;
+  color: #3c5063;
+  font-size: var(--ppt-body-text);
+  font-weight: 640;
+  text-align: center;
+  line-height: 1.3;
+}
+
+.tf-side {
+  min-width: 0;
+  min-height: 0;
+  box-sizing: border-box;
+  padding: 22px 26px 20px;
+  border: 1px solid #e1e7ef;
+  border-radius: 24px;
+  background: #fdfcf9;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  color: var(--paper-chalk);
+  overflow: hidden;
+}
+
+.tf-overline { font-size: var(--ppt-body-text); color: var(--ink-2); font-weight: 650; }
+.tf-metric { font-size: var(--ppt-body-emphasis); font-weight: 800; line-height: 1.1; color: var(--blue); font-variant-numeric: tabular-nums; }
+.tf-metric-name { font-size: var(--ppt-body-heading); line-height: 1.2; }
+
+.tf-readout { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; font-size: var(--ppt-body-text); }
+.tf-readout span { color: var(--ink-2); }
+.tf-readout b { font-variant-numeric: tabular-nums; color: var(--blue); font-weight: 780; }
+
+.tf-control { display: flex; flex-direction: column; gap: 8px; font-size: var(--ppt-body-text); }
+.tf-control span { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; color: #3c5063; }
+.tf-control b { color: var(--orange); font-variant-numeric: tabular-nums; }
+.tf-control input[type='range'] { width: 100%; height: 30px; margin: 0; accent-color: #368f9c; cursor: pointer; touch-action: none; }
+
+.tf-feedback {
+  margin: 0;
+  padding: 10px 14px;
+  border-radius: 12px;
+  background: #f2f5f9;
+  color: #45566c;
+  font-size: var(--ppt-body-text);
+  line-height: 1.34;
+  font-weight: 680;
+}
+.tf-feedback.is-warning { background: #fbeaec; color: #9e3244; }
+.tf-feedback.is-mid { background: #eef3fa; color: #27446e; }
+.tf-feedback.is-success { background: #e6f4ea; color: #1c7346; }
+
+.tf-evidence { margin-top: auto; padding-top: 10px; border-top: 1px solid #e6ebf2; color: #4d5f74; font-size: 24px; line-height: 1.4; }
+.tf-evidence-title { font-weight: 760; font-size: 24px; color: #33475d; margin-bottom: 4px; }
+.tf-evidence small { display: block; font-size: 23px; line-height: 1.4; color: #5a6d82; }
+
+.tf-formula { border-radius: 14px; background: #f6f4ec; padding: 10px 14px; color: #2a4358; }
+.tf-formula-lead { font-size: 24px; color: var(--ink-2); }
+.tf-formula-line { font-size: var(--ppt-body-heading); font-weight: 700; line-height: 1.45; margin-top: 4px; }
+.tf-formula-small { font-size: 26px; line-height: 1.5; }
+.tf-formula-line sub, .tf-formula-line sup { font-size: 0.62em; }
+
+.tf-button {
+  border: 0;
+  border-radius: 12px;
+  padding: 10px 16px;
+  background: #eceff5;
+  color: #33475d;
+  font-size: var(--ppt-body-text);
+  font-weight: 640;
+}
+.tf-button:hover { background: #e2e8f2; }
+
+.tf-list { margin: 0; padding-left: 24px; font-size: var(--ppt-body-text); line-height: 1.45; color: #43566b; }
+.tf-list li { margin-bottom: 4px; }
+
+.tf-toggle { display: flex; gap: 8px; }
+.tf-toggle button {
+  flex: 1;
+  border: 1px solid #d9e0ea;
+  border-radius: 11px;
+  padding: 7px 8px;
+  background: #f7f9fc;
+  color: #3c5063;
+  font-size: 24px;
+  font-weight: 660;
+}
+.tf-toggle button.is-active { background: var(--blue); border-color: var(--blue); color: #fff; }
+
+/* ---------- cover ---------- */
+
+.tf-cover { width: 100%; height: 100%; border-radius: 14px; overflow: hidden; }
+.tf-cover svg { display: block; width: 100%; height: 100%; }
+
+/* ---------- chap 1 ---------- */
+
+.tf-aux { display: grid; grid-template-rows: minmax(0, 1fr) 60px 104px 62px; gap: 10px; }
+.tf-aux-scene { border-radius: 22px; }
+.tf-aux-stats { display: flex; align-items: center; gap: 26px; font-size: var(--ppt-body-text); color: #3c5063; padding: 0 6px; }
+.tf-aux-stats b { font-size: var(--ppt-body-emphasis); color: var(--red); font-weight: 800; margin-right: 6px; }
+.tf-aux-stats em { margin-left: auto; font-style: normal; font-size: 23px; font-weight: 660; color: #9e3244; }
+.tf-aux-stats em.is-muted { color: #7b8798; font-weight: 560; }
+.tf-aux-readout {
+  position: absolute;
+  top: 18px;
+  right: 18px;
+  width: 372px;
+  box-sizing: border-box;
+  padding: 14px 18px;
+  border-radius: 16px;
+  background: #fffdf4f2;
+  box-shadow: 0 10px 26px #2b3a2a1f;
+  color: #2a4358;
+}
+.tf-aux-counts { display: flex; gap: 18px; margin-bottom: 6px; }
+.tf-aux-counts div { display: flex; align-items: baseline; gap: 8px; }
+.tf-aux-counts b { font-size: var(--ppt-body-emphasis); color: var(--red); font-variant-numeric: tabular-nums; }
+.tf-aux-counts span { font-size: 23px; color: var(--ink-2); }
+.tf-aux-mem { font-size: 23px; line-height: 1.35; font-weight: 660; color: #9e3244; }
+.tf-aux-mem.is-muted { color: #7b8798; font-weight: 560; }
+.tf-aux-methods { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+.tf-aux-method {
+  min-width: 0;
+  border: 2px solid #dde4ee;
+  border-radius: 14px;
+  background: #fbfcfe;
+  padding: 10px 12px;
+  text-align: left;
+  color: #3c5063;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+.tf-aux-method strong { font-size: 25px; line-height: 1.25; }
+.tf-aux-method span { font-size: 22px; color: var(--ink-2); }
+.tf-aux-method.is-active { border-color: var(--blue); box-shadow: inset 0 0 0 3px #27446e22; }
+.tf-aux-method.is-ours.is-active { border-color: var(--green); box-shadow: inset 0 0 0 3px #228d5c22; }
+.tf-aux-feedback { grid-column: 1 / -1; margin: 0; }
+
+/* ---------- chap 2 ---------- */
+
+.tf-axis-track { position: absolute; left: 26px; right: 26px; bottom: 14px; padding: 8px 16px 4px; border-radius: 14px; background: #fffdf6ed; }
+.tf-axis-track input { width: 100%; margin: 0; accent-color: #27446e; height: 30px; cursor: pointer; touch-action: none; }
+.tf-axis-ticks { display: flex; justify-content: space-between; color: #5d7085; font-size: 22px; }
+
+.tf-branch-cards { display: flex; flex-direction: column; gap: 8px; }
+.tf-branch { border: 2px solid #e2e8f0; border-radius: 13px; padding: 8px 12px; display: flex; flex-direction: column; }
+.tf-branch strong { font-size: 25px; }
+.tf-branch span { font-size: 23px; color: var(--ink-2); }
+.tf-branch.is-active.is-real { border-color: var(--blue); background: #eef3fa; }
+.tf-branch.is-active.is-fake { border-color: var(--purple); background: #f6f2ff; }
+
+.tf-velocity-scene { background: #faf7f0; }
+.tf-velocity-curves { border-radius: 14px; background: #f6f8fb; padding: 4px 6px; }
+.tf-velocity-curves svg { display: block; width: 100%; height: 150px; }
+
+/* ---------- chap 3 ---------- */
+
+.tf-mix { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 22px; }
+.tf-mix-board { border-radius: 24px; background: #f3ecdf; padding: 18px 20px; display: flex; flex-direction: column; justify-content: center; gap: 18px; }
+.tf-mix-row { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 10px; }
+.tf-mix-head { font-size: var(--ppt-body-text); font-weight: 700; color: #33475d; }
+.tf-mix-foot { font-size: 22px; color: #5a6d82; }
+.tf-mix-card { border-radius: 12px; padding: 12px 8px; display: flex; flex-direction: column; align-items: center; gap: 2px; border: 2px solid #d9e0ea; background: #fdfcf9; }
+.tf-mix-card strong { font-size: 21px; color: #3c5063; }
+.tf-mix-card span { font-size: 22px; font-variant-numeric: tabular-nums; color: #33475d; }
+.tf-mix-card small { font-size: 19px; color: var(--ink-2); }
+.tf-mix-card.is-twin { border-color: var(--green); background: #e9f5ec; }
+.tf-mix-card.is-twin strong { color: #1c7346; }
+.tf-mix-strip { display: flex; gap: 4px; height: 22px; }
+.tf-mix-strip span { flex: 1; border-radius: 4px; }
+.tf-mix-strip .is-twin { background: var(--green); }
+.tf-mix-strip .is-base { background: #9fb6c6; }
+.tf-mix-side { justify-content: flex-start; }
+
+.tf-steps { display: grid; grid-template-columns: minmax(0, 1.72fr) minmax(0, 1fr); gap: 22px; }
+.tf-steps-chart { min-width: 0; min-height: 0; border-radius: 22px; background: #fffdf7; border: 1px solid #e6ebf2; }
+.tf-steps-chart svg { display: block; width: 100%; height: 100%; }
+.tf-steps-values { display: flex; flex-direction: column; gap: 2px; }
+.tf-steps-values div { display: flex; justify-content: space-between; align-items: baseline; font-size: 24px; line-height: 1.3; color: #45566c; padding: 1px 0; border-bottom: 1px dashed #e6ebf2; }
+.tf-steps-values div.is-strong { color: #1c7346; font-weight: 760; }
+.tf-steps-values i { display: inline-block; width: 14px; height: 14px; border-radius: 4px; margin-right: 8px; }
+.tf-steps-values b { font-variant-numeric: tabular-nums; }
+
+/* ---------- chap 4 ---------- */
+
+.tf-sana { display: grid; grid-template-columns: minmax(0, 1.62fr) minmax(0, 1fr); gap: 22px; }
+.tf-sana-chart { min-width: 0; min-height: 0; border-radius: 22px; background: #fffdf7; border: 1px solid #e6ebf2; padding: 14px 18px; display: flex; flex-direction: column; gap: 4px; }
+.tf-sana-head { display: flex; align-items: center; justify-content: space-between; gap: 16px; font-size: 23px; color: #5a6d82; }
+.tf-sana-head .tf-toggle { width: 230px; flex: none; }
+.tf-sana-rows { flex: 1; min-height: 0; display: flex; flex-direction: column; justify-content: space-between; padding: 6px 0; }
+.tf-sana-row { display: grid; grid-template-columns: 250px minmax(0, 1fr) 76px; align-items: center; gap: 10px; border: 0; background: transparent; padding: 4px 6px; border-radius: 9px; color: #3c5063; font-size: 24px; }
+.tf-sana-row.is-active { background: #fdf1e8; }
+.tf-sana-row.is-ours .tf-sana-name { color: var(--green); font-weight: 720; }
+.tf-sana-name { text-align: left; white-space: nowrap; }
+.tf-sana-track { height: 26px; border-radius: 5px; background: #f1f4f9; overflow: hidden; }
+.tf-sana-track i { display: block; height: 100%; background: #9fb6c6; border-radius: 5px; }
+.tf-sana-row.is-ours .tf-sana-track i { background: var(--green); }
+.tf-sana-row b { font-size: 23px; font-variant-numeric: tabular-nums; text-align: right; }
+
+.tf-scale { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.24fr); gap: 20px; }
+.tf-scale-figure { margin: 0; display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.tf-scale-figure .paper-figure { margin: 0; background: #fffdf7; border: 1px solid #e6ebf2; border-radius: 18px; padding: 8px; flex: 1; min-height: 0; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+.tf-scale-figure img { max-width: 100%; max-height: 100%; width: auto; height: auto; display: block; }
+.tf-scale-figure figcaption { font-size: 22px; line-height: 1.4; color: #4d5f74; }
+.tf-scale-main { min-width: 0; display: flex; flex-direction: column; gap: 12px; }
+.tf-scale-list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.tf-scale-list button { border: 1px solid #d9e0ea; border-radius: 11px; background: #f8fafd; padding: 6px 8px; display: flex; flex-direction: column; gap: 2px; text-align: left; color: #3c5063; }
+.tf-scale-list button strong { font-size: 22px; line-height: 1.2; }
+.tf-scale-list button span { font-size: 20px; color: var(--ink-2); }
+.tf-scale-list button.is-active { border-color: var(--blue); background: #eef3fa; }
+.tf-scale-bars { display: flex; flex-direction: column; gap: 8px; }
+.tf-scale-group { display: grid; grid-template-columns: 250px minmax(0, 1fr); grid-template-rows: auto auto; align-items: center; column-gap: 10px; row-gap: 2px; }
+.tf-scale-legend { grid-column: 1; font-size: 23px; color: #33475d; display: flex; align-items: center; gap: 6px; }
+.tf-scale-legend i { width: 16px; height: 16px; border-radius: 4px; background: #9fb6c6; }
+.tf-scale-legend i.is-ours { background: var(--green); }
+.tf-scale-legend-2 { color: var(--ink-2); font-size: 22px; }
+.tf-scale-bar { position: relative; height: 34px; background: #f1f4f9; border-radius: 7px; overflow: hidden; }
+.tf-scale-bar span { display: block; height: 100%; background: #9fb6c6; border-radius: 7px; }
+.tf-scale-bar span { }
+.tf-scale-group:not(.is-other) .tf-scale-bar span { background: var(--green); }
+.tf-scale-bar.is-wise span { background: #7c3aed; opacity: 0.55; }
+.tf-scale-bar b { position: absolute; right: 10px; top: 3px; font-size: 22px; color: #21324a; font-variant-numeric: tabular-nums; }
+
+.tf-visual { display: grid; grid-template-columns: minmax(0, 2.5fr) minmax(0, 1fr); gap: 20px; }
+.tf-visual-stage { min-width: 0; min-height: 0; display: flex; flex-direction: column; gap: 6px; }
+.tf-visual-image { position: relative; border-radius: 18px; overflow: hidden; background: #fffdf7; border: 1px solid #e6ebf2; }
+.tf-visual-image .paper-figure { margin: 0; }
+.tf-visual-image img { width: 100%; height: auto; display: block; }
+.tf-visual-highlight { position: absolute; top: 8.6%; height: 90.8%; border: 4px solid var(--orange); border-radius: 6px; box-shadow: 0 0 0 9999px #ffffff00; pointer-events: none; }
+.tf-visual-hit { position: absolute; top: 8.6%; height: 90.8%; border: 0; background: transparent; color: transparent; cursor: pointer; }
+.tf-visual-hit span { position: absolute; inset: auto 0 4px; font-size: 18px; color: #7b8798; }
+.tf-visual-hit.is-active span { color: var(--orange); font-weight: 700; }
+.tf-visual-caption { font-size: 22px; color: #4d5f74; line-height: 1.4; }
+
+/* ---------- chap 5 ---------- */
+
+.tf-diversity { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 20px; }
+.tf-div-frames { position: relative; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: repeat(2, minmax(0, 1fr)); gap: 12px; min-height: 0; }
+.tf-div-frame { position: relative; border-radius: 16px; overflow: hidden; background: #eaf0f4; border: 1px solid #dfe6ef; }
+.tf-div-frame svg { display: block; width: 100%; height: 100%; }
+.tf-div-frame > span { position: absolute; left: 10px; top: 8px; font-size: 20px; color: #33475d; background: #ffffffdd; border-radius: 6px; padding: 1px 7px; }
+.tf-div-tag { position: absolute; right: 8px; bottom: 4px; font-size: 19px; color: #5a6d82; background: #fffdf6e6; border-radius: 6px; padding: 2px 8px; }
+
+.tf-limits { display: grid; grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr); gap: 22px; }
+.tf-log { position: relative; border-radius: 20px; background: #fdfaf1; border: 1px solid #e6ddc7; padding: 26px 26px 18px; box-shadow: 0 12px 30px #4b3f2214; display: flex; flex-direction: column; gap: 12px; }
+.tf-log-head { display: flex; align-items: center; gap: 12px; padding-bottom: 8px; border-bottom: 2px solid #e6ddc7; }
+.tf-log-head strong { font-size: var(--ppt-body-heading); color: #6a4a1f; }
+.tf-log-clip { width: 26px; height: 46px; border: 5px solid #b69a6a; border-radius: 10px; }
+.tf-log ol { margin: 0; padding-left: 26px; display: flex; flex-direction: column; gap: 10px; }
+.tf-log li { font-size: 24px; line-height: 1.36; color: #4a5768; }
+.tf-log li b { display: block; font-size: 26px; color: #2f4356; margin-bottom: 2px; }
+.tf-log-foot { margin-top: auto; font-size: 22px; line-height: 1.4; color: #6b5c43; border-top: 1px dashed #d8c9a8; padding-top: 8px; }
+.tf-limits-chart { border-radius: 20px; background: #fffdf7; border: 1px solid #e6ebf2; padding: 16px 20px; display: flex; flex-direction: column; gap: 6px; }
+.tf-limits-title { font-size: 26px; font-weight: 700; color: #2f4356; }
+.tf-limits-row { display: grid; grid-template-columns: 190px minmax(0, 1fr) 72px; align-items: center; gap: 10px; font-size: 24px; color: #3c5063; }
+.tf-limits-name { display: flex; flex-direction: column; }
+.tf-limits-name strong { font-size: 24px; }
+.tf-limits-name small { font-size: 20px; color: var(--ink-2); }
+.tf-limits-track { height: 28px; border-radius: 6px; background: #f1f4f9; overflow: hidden; }
+.tf-limits-track i { display: block; height: 100%; background: #9fb6c6; border-radius: 6px; }
+.tf-limits-track i.is-ours { background: var(--green); }
+.tf-limits-row > b { text-align: right; font-variant-numeric: tabular-nums; }
+.tf-limits-sub { font-size: 21px; color: #5a6d82; line-height: 1.4; }
+.tf-limits-note { margin-top: auto; font-size: 22px; color: #5a6d82; line-height: 1.4; }
+
+/* Cover title: the official English title is long; keep it inside the fixed cover header. */
+.ppt-cover-top { gap: 6px; }
+.ppt-cover-top.is-long-title .ppt-type-display { font-size: 36px; line-height: 1.14; }
+
+.tf-limits-row.is-small { grid-template-columns: 190px minmax(0, 1fr) 72px; margin-top: 2px; }
+.tf-limits-row.is-small .tf-limits-name small { font-size: 20px; }
+.tf-limits-row.is-small .tf-limits-track { height: 20px; }
+.tf-limits-vignette { margin-top: auto; display: flex; align-items: center; gap: 12px; color: #5a6d82; font-size: 21px; }
+.tf-limits-vignette svg { width: 200px; height: 92px; display: block; }
+
+/* Range controls: explicit track and thumb so the affordance reads as a slider. */
+.tf-control input[type='range'], .tf-axis-track input[type='range'] { -webkit-appearance: none; appearance: none; height: 34px; background: transparent; }
+.tf-control input[type='range']::-webkit-slider-runnable-track, .tf-axis-track input[type='range']::-webkit-slider-runnable-track {
+  height: 9px; border-radius: 5px; background: #dbe3ee; border: 1px solid #cbd6e4;
+}
+.tf-control input[type='range']::-webkit-slider-thumb, .tf-axis-track input[type='range']::-webkit-slider-thumb {
+  -webkit-appearance: none; width: 26px; height: 26px; margin-top: -9px; border-radius: 50%;
+  background: var(--orange); border: 3px solid #fff; box-shadow: 0 2px 7px #21324a33;
+}
+.tf-axis-track input[type='range']::-webkit-slider-thumb { background: var(--blue); }
+.tf-control input[type='range']::-moz-range-track, .tf-axis-track input[type='range']::-moz-range-track { height: 9px; border-radius: 5px; background: #dbe3ee; }
+.tf-control input[type='range']::-moz-range-thumb, .tf-axis-track input[type='range']::-moz-range-thumb { width: 22px; height: 22px; border-radius: 50%; background: var(--orange); border: 3px solid #fff; }
+
+/* Compact theme stamp for paper-native and evidence pages. */
+.tf-stamp { display: flex; align-items: center; gap: 10px; color: #5a6d82; font-size: 21px; line-height: 1.3; }
+.tf-stamp svg { width: 96px; height: 56px; display: block; flex: none; }
+.tf-scale-figure { position: relative; }
+.tf-scale-figure .tf-stamp { position: absolute; left: 18px; bottom: 94px; background: #fffdf7f2; border-radius: 10px; padding: 3px 10px; }
+.tf-visual-stage .tf-stamp { margin-top: 4px; }
+
+.tf-note { font-size: 23px; line-height: 1.4; color: #5a6d82; }
