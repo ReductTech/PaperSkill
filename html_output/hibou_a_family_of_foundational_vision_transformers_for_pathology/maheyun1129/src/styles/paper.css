@@ -1,0 +1,1341 @@
+/* Paper-specific overrides. This is the ONLY stylesheet the generator edits.
+   Keep the semantic color roles from tokens.css stable (see contract.md §5):
+   --blue = guidance/current, --green = success/paper method, --red = failure/old,
+   --orange = emphasis, --purple = auxiliary. Only append metaphor scene colors
+   or tune scene backgrounds here. Do NOT rewrite tokens.css / components.css. */
+
+:root {
+  --paper-scene-bg: #f5f8f0;
+  --paper-herb: #76906a;
+  --paper-herb-light: #b8c9a7;
+  --paper-card: #fffdf6;
+  --paper-card-shadow: rgba(91, 72, 43, .15);
+  --paper-wax: #f07e47;
+}
+
+.ppt-cover-top .ppt-type-subtitle:empty {
+  display: none;
+}
+
+.hibou-cover-scene,
+.hibou-cover-scene svg,
+.hibou-stage,
+.hibou-stage svg,
+.hibou-corpus-layout,
+.hibou-tiles-layout,
+.hibou-views-layout,
+.hibou-capacity-layout,
+.hibou-attention-layout,
+.hibou-probe-layout,
+.hibou-pool-layout,
+.hibou-downstream-layout,
+.hibou-segmentation-layout,
+.hibou-boundary-layout,
+.hibou-applicability-layout {
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+}
+
+.hibou-cover-scene {
+  display: grid;
+  place-items: stretch;
+  overflow: hidden;
+}
+
+.hibou-cover-scene svg,
+.hibou-stage svg {
+  display: block;
+}
+
+.hibou-stage,
+.hibou-corpus-layout,
+.hibou-tiles-layout,
+.hibou-views-layout,
+.hibou-attention-layout,
+.hibou-probe-layout,
+.hibou-pool-layout,
+.hibou-downstream-layout,
+.hibou-segmentation-layout,
+.hibou-boundary-layout,
+.hibou-applicability-layout {
+  position: relative;
+  overflow: hidden;
+  font-size: var(--ppt-body-text);
+  color: var(--ink);
+}
+
+.hibou-scene-frame {
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+  border-radius: 16px;
+  font-size: 0;
+  line-height: 0;
+}
+
+.hibou-scene-frame > svg {
+  width: 100%;
+  height: 100%;
+}
+
+.hibou-bottleneck-layout {
+  display: grid;
+  grid-template-columns: 930px minmax(0, 1fr);
+  gap: 24px;
+}
+
+.hibou-readout,
+.hibou-tiles-control,
+.hibou-views-console,
+.hibou-capacity-readout,
+.hibou-attention-console,
+.hibou-probe-console,
+.hibou-pool-console,
+.hibou-seg-console,
+.hibou-decision-slip {
+  position: relative;
+  min-width: 0;
+  min-height: 0;
+  padding: 28px;
+  overflow: hidden;
+  background: linear-gradient(145deg, #fffdf6, #f2f1e8);
+  border: 1px solid #d5cdbd;
+  border-radius: 16px;
+  box-shadow: 0 12px 26px var(--paper-card-shadow);
+}
+
+.hibou-readout {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 24px;
+}
+
+.hibou-readout > strong {
+  font-size: var(--ppt-body-heading);
+  color: var(--blue);
+}
+
+.hibou-readout > p,
+.hibou-views-console > p,
+.hibou-pool-console > p,
+.hibou-decision-slip p {
+  margin: 0;
+  font-size: var(--ppt-body-text);
+  line-height: 1.42;
+}
+
+.hibou-readout input[type="range"] {
+  min-height: 44px;
+}
+
+.hibou-feedback {
+  display: flex;
+  align-items: center;
+  min-height: 84px;
+  padding: 16px 18px;
+  border: 2px solid #b9c8d4;
+  border-radius: 12px;
+  background: #eef4f8;
+  color: var(--blue);
+  font-size: var(--ppt-body-text);
+  line-height: 1.35;
+}
+
+.hibou-feedback.is-current {
+  border-color: #9eb4ca;
+  background: #eef4f8;
+  color: var(--blue);
+}
+
+.hibou-feedback.is-success {
+  border-color: #9bcab8;
+  background: #e7f3ec;
+  color: var(--green);
+}
+
+.hibou-feedback.is-warning {
+  border-color: #efb48e;
+  background: #fff1e6;
+  color: #a64e24;
+}
+
+.hibou-feedback.is-error {
+  border-color: #de9aa5;
+  background: #f9e8eb;
+  color: var(--red);
+}
+
+.hibou-corpus-layout {
+  display: grid;
+  grid-template-columns: 930px minmax(0, 1fr);
+  gap: 24px;
+}
+
+.hibou-figure-board {
+  position: relative;
+  display: grid;
+  align-items: center;
+  min-width: 0;
+  min-height: 0;
+  padding: 20px 24px 14px;
+  overflow: hidden;
+  background: #fffdf7;
+  border: 1px solid #d5cdbd;
+  border-radius: 16px;
+  box-shadow: 0 12px 26px var(--paper-card-shadow);
+}
+
+.hibou-figure-board::before {
+  content: "";
+  position: absolute;
+  inset: 9px;
+  border: 1px dashed #d8d1c3;
+  border-radius: 11px;
+  pointer-events: none;
+}
+
+.hibou-figure-board .paper-figure {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  height: 100%;
+  margin: 0;
+  place-items: center;
+}
+
+.hibou-figure-board .paper-figure img {
+  max-height: 545px;
+  object-fit: contain;
+  border: 0;
+  background: #fff;
+}
+
+.hibou-figure-tab {
+  position: absolute;
+  right: 28px;
+  bottom: 22px;
+  z-index: 2;
+  padding: 10px 16px;
+  color: var(--blue);
+  background: #eef4f8;
+  border: 2px solid #9fb4c8;
+  border-radius: 999px;
+  font-size: var(--ppt-body-text);
+  font-weight: 750;
+}
+
+.hibou-corpus-console {
+  display: grid;
+  grid-template-rows: auto auto 1fr;
+  gap: 20px;
+  min-height: 0;
+  padding: 24px;
+  overflow: hidden;
+  background: linear-gradient(145deg, #fffdf6, #f1f0e7);
+  border: 1px solid #d5cdbd;
+  border-radius: 16px;
+  box-shadow: 0 12px 26px var(--paper-card-shadow);
+}
+
+.hibou-family-list {
+  display: grid;
+  gap: 12px;
+}
+
+.hibou-family-list button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 80px;
+  padding: 12px 18px;
+  color: var(--ink);
+  background: #fffdf6;
+  border: 2px solid #d5cdbd;
+  border-radius: 11px;
+  font-size: var(--ppt-body-text);
+  text-align: left;
+}
+
+.hibou-family-list button strong {
+  color: var(--blue);
+  font-size: var(--ppt-body-text);
+  white-space: nowrap;
+}
+
+.hibou-family-list button.is-selected {
+  background: #eaf1f5;
+  border-color: var(--blue);
+  box-shadow: inset 6px 0 0 var(--orange);
+}
+
+.hibou-corpus-total {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 14px;
+  align-items: end;
+  padding: 16px 0;
+  border-top: 2px solid #d5cdbd;
+  border-bottom: 2px solid #d5cdbd;
+}
+
+.hibou-corpus-total strong {
+  color: var(--orange);
+  font-size: var(--ppt-body-emphasis);
+  line-height: 1.2;
+}
+
+.hibou-corpus-total span {
+  font-size: var(--ppt-body-text);
+  line-height: 1.3;
+}
+
+.hibou-tiles-layout,
+.hibou-views-layout {
+  display: grid;
+  grid-template-columns: 1010px minmax(0, 1fr);
+  gap: 24px;
+}
+
+.hibou-tiles-control {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.hibou-scientific-label {
+  display: block;
+  color: var(--muted);
+  font-size: var(--ppt-body-text);
+}
+
+.hibou-big-number {
+  display: block;
+  color: var(--green);
+  font-size: var(--ppt-body-emphasis);
+  line-height: 1.2;
+}
+
+.hibou-control-block {
+  display: grid;
+  gap: 12px;
+}
+
+.hibou-control-block > span {
+  display: flex;
+  justify-content: space-between;
+  gap: 14px;
+  font-size: var(--ppt-body-text);
+  font-weight: 700;
+}
+
+.hibou-control-block > span b {
+  color: var(--orange);
+  white-space: nowrap;
+}
+
+.hibou-control-block small,
+.hibou-probe-console > small,
+.hibou-pool-console > small,
+.hibou-seg-console > small {
+  display: block;
+  color: var(--muted);
+  font-size: var(--ppt-body-text);
+  line-height: 1.25;
+}
+
+.hibou-control-block input[type="range"] {
+  min-height: 44px;
+}
+
+.hibou-stat-pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.hibou-stat-pair > div {
+  display: grid;
+  gap: 4px;
+  padding: 13px;
+  background: #eef3f0;
+  border: 1px solid #cbd9d1;
+  border-radius: 10px;
+}
+
+.hibou-stat-pair b {
+  color: var(--green);
+  font-size: var(--ppt-body-heading);
+}
+
+.hibou-stat-pair span {
+  font-size: var(--ppt-body-text);
+  line-height: 1.2;
+}
+
+.hibou-stat-pair .has-error {
+  background: #fae9ec;
+  border-color: #dda0aa;
+}
+
+.hibou-stat-pair .has-error b {
+  color: var(--red);
+}
+
+.hibou-views-console {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 18px;
+}
+
+.hibou-principle-line {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr auto 1fr;
+  gap: 8px;
+  align-items: center;
+  padding: 14px 10px;
+  background: #eef3f8;
+  border: 1px solid #c5d2df;
+  border-radius: 10px;
+  font-size: var(--ppt-body-text);
+  text-align: center;
+}
+
+.hibou-principle-line strong {
+  color: var(--blue);
+  line-height: 1.2;
+}
+
+.hibou-method-chip {
+  width: max-content;
+  max-width: 100%;
+  padding: 10px 15px;
+  color: var(--green);
+  background: #e7f3ec;
+  border: 2px solid #a2cbb8;
+  border-radius: 999px;
+  font-size: var(--ppt-body-text);
+  font-weight: 750;
+}
+
+.hibou-capacity-layout {
+  display: block;
+}
+
+.hibou-capacity-desk {
+  position: absolute;
+  inset: 0;
+}
+
+.hibou-capacity-desk > svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.hibou-capacity-figure {
+  position: absolute;
+  z-index: 2;
+  top: 18px;
+  left: 18px;
+  width: 920px;
+  height: 240px;
+  overflow: hidden;
+  background: #fffdf7;
+  border: 1px solid #d5cdbd;
+  border-radius: 12px;
+  box-shadow: 0 8px 20px var(--paper-card-shadow);
+  pointer-events: none;
+}
+
+.hibou-capacity-figure .paper-figure {
+  display: grid;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 10px;
+  place-items: center;
+}
+
+.hibou-capacity-figure .paper-figure img {
+  max-width: 100%;
+  max-height: 218px;
+  object-fit: contain;
+  border: 0;
+}
+
+.hibou-capacity-buttons {
+  position: absolute;
+  z-index: 4;
+  left: 86px;
+  top: 500px;
+  display: flex;
+  gap: 12px;
+}
+
+.hibou-capacity-buttons button,
+.hibou-app-controls button,
+.hibou-seg-buttons button,
+.hibou-mode-switch button {
+  min-height: 52px;
+  padding: 8px 18px;
+  color: var(--ink);
+  background: #fffdf6;
+  border: 2px solid #cfc7b7;
+  border-radius: 10px;
+  font-size: var(--ppt-body-text);
+  font-weight: 700;
+}
+
+.hibou-capacity-buttons button.is-selected,
+.hibou-app-controls button.is-selected,
+.hibou-seg-buttons button.is-selected,
+.hibou-mode-switch button.is-selected {
+  color: var(--green);
+  background: #e8f2eb;
+  border-color: var(--green);
+  box-shadow: inset 0 0 0 2px #c5e4d5;
+}
+
+.hibou-capacity-readout {
+  position: absolute;
+  z-index: 5;
+  right: 26px;
+  top: 26px;
+  bottom: 26px;
+  width: 496px;
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+}
+
+.hibou-capacity-readout > strong {
+  color: var(--blue);
+  font-size: var(--ppt-body-heading);
+}
+
+.hibou-capacity-stat {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 5px 14px;
+  align-items: baseline;
+}
+
+.hibou-capacity-stat span {
+  font-size: var(--ppt-body-text);
+}
+
+.hibou-capacity-stat b {
+  color: var(--orange);
+  font-size: var(--ppt-body-heading);
+}
+
+.hibou-capacity-stat > i {
+  grid-column: 1 / -1;
+  display: block;
+  height: 14px;
+  overflow: hidden;
+  background: #e8e6dd;
+  border-radius: 999px;
+}
+
+.hibou-capacity-stat > i em {
+  display: block;
+  height: 100%;
+  background: var(--blue);
+  border-radius: inherit;
+}
+
+.hibou-two-facts {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.hibou-two-facts > div {
+  padding: 10px 12px;
+  background: #f0f2eb;
+  border: 1px solid #d5d8cd;
+  border-radius: 8px;
+}
+
+.hibou-two-facts span,
+.hibou-two-facts b {
+  display: block;
+  font-size: var(--ppt-body-text);
+}
+
+.hibou-two-facts span {
+  color: var(--muted);
+}
+
+.hibou-attention-layout {
+  display: grid;
+  grid-template-columns: 1100px minmax(0, 1fr);
+  gap: 20px;
+}
+
+.hibou-attention-console {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 12px;
+  padding: 20px;
+}
+
+.hibou-attention-console .hibou-feedback {
+  min-height: 140px;
+  flex-shrink: 0;
+}
+
+.hibou-attention-console > p {
+  padding: 10px 12px;
+}
+
+.hibou-mode-switch {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.hibou-mode-switch button {
+  padding-inline: 8px;
+}
+
+.hibou-attention-count {
+  display: grid;
+  gap: 4px;
+  text-align: center;
+}
+
+.hibou-attention-count span {
+  color: var(--muted);
+  font-size: var(--ppt-body-text);
+}
+
+.hibou-attention-count strong {
+  color: var(--orange);
+  font-size: var(--ppt-body-emphasis);
+  line-height: 1.2;
+}
+
+.hibou-attention-console > p {
+  margin: 0;
+  padding: 14px;
+  color: var(--purple);
+  background: var(--purple-soft);
+  border: 1px solid #c8b8df;
+  border-radius: 10px;
+  font-size: var(--ppt-body-text);
+  line-height: 1.35;
+}
+
+.hibou-svg-button {
+  cursor: pointer;
+}
+
+.hibou-svg-button:focus {
+  outline: none;
+}
+
+.hibou-svg-button:focus rect {
+  filter: drop-shadow(0 0 8px rgba(240, 126, 71, .85));
+}
+
+.hibou-probe-layout,
+.hibou-pool-layout {
+  display: grid;
+  grid-template-columns: 950px minmax(0, 1fr);
+  gap: 22px;
+}
+
+.hibou-probe-console,
+.hibou-pool-console {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 14px;
+}
+
+.hibou-probe-console .hibou-teaching-formula {
+  font-size: var(--ppt-body-heading);
+}
+
+.hibou-formula-caveat {
+  display: block;
+  color: var(--muted);
+  font-size: var(--ppt-body-text);
+  line-height: 1.25;
+}
+
+.hibou-frozen-drawer {
+  padding: 16px;
+  background: #edf2f8;
+  border: 2px solid #b9c9d8;
+  border-left: 8px solid var(--blue);
+  border-radius: 10px;
+}
+
+.hibou-frozen-drawer span,
+.hibou-frozen-drawer p {
+  display: block;
+  margin: 0;
+  font-size: var(--ppt-body-text);
+}
+
+.hibou-frozen-drawer strong {
+  display: block;
+  color: var(--blue);
+  font-size: var(--ppt-body-heading);
+}
+
+.hibou-probe-accuracy,
+.hibou-attention-summary {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 16px;
+  background: #fff5e9;
+  border: 1px solid #edbea0;
+  border-radius: 10px;
+  font-size: var(--ppt-body-text);
+}
+
+.hibou-probe-accuracy strong,
+.hibou-attention-summary strong {
+  color: var(--orange);
+  font-size: var(--ppt-body-emphasis);
+  line-height: 1.2;
+}
+
+.hibou-probe-accuracy small {
+  font-size: var(--ppt-body-text);
+}
+
+.hibou-teaching-formula {
+  padding: 15px 14px;
+  color: var(--blue);
+  background: #f0f5f8;
+  border: 1px solid #bdcad7;
+  border-radius: 10px;
+  font-family: "Cambria Math", Georgia, serif;
+  font-size: var(--ppt-body-emphasis);
+  line-height: 1.22;
+  text-align: center;
+}
+
+.hibou-teaching-formula.is-stacked {
+  display: grid;
+  gap: 8px;
+  font-size: var(--ppt-body-text);
+}
+
+.hibou-pool-console .hibou-feedback {
+  min-height: 108px;
+}
+
+.hibou-downstream-layout > svg {
+  width: 100%;
+  height: 100%;
+}
+
+.hibou-downstream-layout,
+.hibou-applicability-layout,
+.hibou-decision-desk {
+  font-size: 0;
+  line-height: 0;
+}
+
+.hibou-results-spread {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: minmax(0, 1fr) 44px;
+  gap: 14px 22px;
+  width: 100%;
+  height: 100%;
+}
+
+.hibou-results-panel {
+  position: relative;
+  min-width: 0;
+  min-height: 0;
+  padding: 20px 24px;
+  overflow: hidden;
+  background:
+    linear-gradient(90deg, rgba(118, 144, 106, .07) 1px, transparent 1px),
+    linear-gradient(#fffdf6, #f5f2e8);
+  background-size: 24px 100%, 100% 100%;
+  border: 1px solid #d5cdbd;
+  border-radius: 16px;
+  box-shadow: 0 10px 24px var(--paper-card-shadow);
+}
+
+.hibou-results-panel header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 70px;
+  padding-bottom: 10px;
+  border-bottom: 2px solid #ded6c7;
+}
+
+.hibou-results-panel header > div {
+  display: grid;
+  gap: 4px;
+  line-height: 1.4;
+}
+
+.hibou-results-panel header strong {
+  color: var(--ink);
+  font-size: var(--ppt-body-heading);
+  line-height: 1.4;
+}
+
+.hibou-results-panel header span {
+  color: var(--muted);
+  font-size: var(--ppt-body-text);
+  line-height: 1.4;
+}
+
+.hibou-result-bookmark {
+  flex: none;
+  max-width: 138px;
+  padding: 7px 10px;
+  color: var(--blue);
+  background: #e8eff5;
+  border: 1px solid #b7c9d8;
+  border-radius: 6px;
+  font-size: var(--ppt-body-text);
+  font-style: normal;
+  line-height: 1.1;
+}
+
+.hibou-result-bookmark.is-green {
+  color: var(--green);
+  background: #e7f3ec;
+  border-color: #a6cdb9;
+}
+
+.hibou-dot-chart {
+  display: grid;
+  gap: 2px;
+  margin-top: 8px;
+}
+
+.hibou-dot-row {
+  display: grid;
+  grid-template-columns: 146px minmax(0, 1fr) 78px;
+  gap: 8px;
+  align-items: center;
+  min-height: 50px;
+}
+
+.hibou-dot-row > span {
+  font-size: var(--ppt-body-text);
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.hibou-dot-track {
+  position: relative;
+  height: 42px;
+  background:
+    repeating-linear-gradient(90deg, transparent 0, transparent calc(33.333% - 1px), #deded7 calc(33.333% - 1px), #deded7 33.333%),
+    linear-gradient(transparent 19px, #d9d8d1 19px, #d9d8d1 21px, transparent 21px);
+}
+
+.hibou-dot-track > i,
+.hibou-slide-track > i {
+  position: absolute;
+  top: 10px;
+  width: 20px;
+  height: 20px;
+  transform: translateX(-50%);
+  border: 3px solid #fffdf6;
+  border-radius: 50%;
+  background: var(--blue);
+  box-shadow: 0 1px 4px rgba(33, 50, 74, .25);
+}
+
+.hibou-dot-row > b {
+  color: var(--blue);
+  font-size: var(--ppt-body-text);
+  line-height: 1.4;
+  white-space: nowrap;
+}
+
+.hibou-dot-row:nth-child(-n+3) .hibou-dot-track > i {
+  background: var(--green);
+}
+
+.hibou-average-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-top: 8px;
+}
+
+.hibou-average-row span {
+  display: flex;
+  justify-content: space-between;
+  padding: 8px 12px;
+  color: var(--green);
+  background: #e7f3ec;
+  border: 1px solid #a6cdb9;
+  border-radius: 999px;
+  font-size: var(--ppt-body-text);
+}
+
+.hibou-slide-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px 18px;
+  padding: 10px 0 4px;
+}
+
+.hibou-slide-legend span {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--muted);
+  font-size: var(--ppt-body-text);
+}
+
+.hibou-slide-legend span::before {
+  content: "";
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.hibou-slide-legend .is-giga {
+  color: var(--purple);
+}
+
+.hibou-slide-legend .is-b {
+  color: var(--blue);
+}
+
+.hibou-slide-legend .is-l {
+  color: var(--green);
+}
+
+.hibou-slide-chart {
+  display: grid;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.hibou-slide-row {
+  display: grid;
+  grid-template-columns: 98px minmax(0, 1fr);
+  align-items: center;
+  min-height: 40px;
+}
+
+.hibou-slide-row > strong {
+  font-size: var(--ppt-body-text);
+}
+
+.hibou-slide-track {
+  position: relative;
+  height: 32px;
+  background:
+    repeating-linear-gradient(90deg, transparent 0, transparent calc(50% - 1px), #deded7 calc(50% - 1px), #deded7 50%),
+    linear-gradient(transparent 16px, #d9d8d1 16px, #d9d8d1 18px, transparent 18px);
+}
+
+.hibou-slide-track > i {
+  top: 7px;
+}
+
+.hibou-slide-track > i.is-giga {
+  background: var(--purple);
+}
+
+.hibou-slide-track > i.is-b {
+  background: var(--blue);
+}
+
+.hibou-slide-track > i.is-l {
+  width: 22px;
+  height: 22px;
+  background: var(--green);
+}
+
+.hibou-slide-values {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 8px;
+}
+
+.hibou-slide-values > div {
+  display: grid;
+  gap: 0;
+  padding: 5px 9px;
+  background: #fffdf6;
+  border: 1px solid #d9d2c3;
+  border-radius: 8px;
+}
+
+.hibou-slide-values strong,
+.hibou-slide-values span {
+  font-size: var(--ppt-body-text);
+  line-height: 1.25;
+}
+
+.hibou-slide-values strong {
+  color: var(--ink);
+}
+
+.hibou-slide-values span:nth-of-type(1) {
+  color: var(--purple);
+}
+
+.hibou-slide-values span:nth-of-type(2) {
+  color: var(--blue);
+}
+
+.hibou-slide-values span:nth-of-type(3) {
+  color: var(--green);
+}
+
+.hibou-results-note {
+  margin-top: 4px;
+  padding: 9px 13px;
+  color: var(--blue);
+  background: #eef3f8;
+  border-left: 6px solid var(--blue);
+  border-radius: 7px;
+  font-size: var(--ppt-body-text);
+  line-height: 1.2;
+}
+
+.hibou-results-source {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  padding-left: 52px;
+  color: var(--muted);
+  font-size: var(--ppt-body-text);
+  background:
+    radial-gradient(circle at 22px 22px, var(--orange) 0 10px, #fff7ea 11px 15px, transparent 16px),
+    linear-gradient(90deg, transparent, #efede4 48%, transparent);
+}
+
+.hibou-segmentation-layout {
+  display: grid;
+  grid-template-columns: 720px minmax(0, 1fr);
+  gap: 20px;
+}
+
+.hibou-cell-sheet {
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+  font-size: 0;
+  line-height: 0;
+}
+
+.hibou-cell-sheet > svg {
+  width: 100%;
+  height: 100%;
+}
+
+.hibou-seg-console {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto auto;
+  gap: 10px;
+  padding: 22px;
+}
+
+.hibou-seg-buttons {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.hibou-seg-buttons button {
+  min-width: 0;
+  padding-inline: 4px;
+}
+
+.hibou-seg-chart {
+  display: grid;
+  grid-template-rows: auto auto minmax(0, 1fr);
+  gap: 6px;
+  min-height: 0;
+}
+
+.hibou-seg-chart h3 {
+  margin: 0;
+  color: var(--ink);
+  font-size: var(--ppt-body-heading);
+  line-height: 1.4;
+}
+
+.hibou-seg-axis {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  padding: 0 82px 0 210px;
+  color: var(--muted);
+  font-size: var(--ppt-body-text);
+}
+
+.hibou-seg-bars {
+  display: grid;
+  align-content: space-around;
+  min-height: 0;
+  background:
+    repeating-linear-gradient(90deg, transparent 0, transparent calc(25% - 1px), #e1ded5 calc(25% - 1px), #e1ded5 25%);
+}
+
+.hibou-seg-row {
+  display: grid;
+  grid-template-columns: 210px minmax(0, 1fr) 82px;
+  gap: 8px;
+  align-items: center;
+  min-height: 64px;
+}
+
+.hibou-seg-row > span {
+  font-size: var(--ppt-body-text);
+  line-height: 1.3;
+}
+
+.hibou-seg-track {
+  position: relative;
+  height: 32px;
+  border-bottom: 2px solid #d9d6cd;
+}
+
+.hibou-seg-track > i {
+  display: block;
+  position: relative;
+  height: 28px;
+  border-radius: 0 12px 12px 0;
+  opacity: .86;
+}
+
+.hibou-seg-track > i.is-base {
+  background: var(--purple);
+}
+
+.hibou-seg-track > i.is-sam {
+  background: var(--blue);
+}
+
+.hibou-seg-track > i.is-hibou {
+  background: var(--green);
+}
+
+.hibou-seg-row > b {
+  color: var(--ink);
+  font-size: var(--ppt-body-text);
+  line-height: 1.3;
+  white-space: nowrap;
+}
+
+.hibou-seg-row > b.is-base {
+  color: var(--purple);
+}
+
+.hibou-seg-row > b.is-sam {
+  color: var(--blue);
+}
+
+.hibou-seg-row > b.is-hibou {
+  color: var(--green);
+}
+
+.hibou-boundary-layout {
+  display: grid;
+  grid-template-columns: 570px minmax(0, 1fr);
+  gap: 22px;
+}
+
+.hibou-boundary-copy {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 20px;
+  padding: 26px;
+  background: linear-gradient(145deg, #fffdf6, #f0eee4);
+  border: 1px solid #d5cdbd;
+  border-radius: 16px;
+}
+
+.hibou-boundary-fact {
+  display: grid;
+  gap: 7px;
+  padding-bottom: 18px;
+  border-bottom: 2px solid #d8d0bf;
+}
+
+.hibou-boundary-fact span {
+  color: var(--muted);
+  font-size: var(--ppt-body-text);
+}
+
+.hibou-boundary-fact strong {
+  color: var(--orange);
+  font-size: var(--ppt-body-emphasis);
+  line-height: 1.2;
+}
+
+.hibou-boundary-fact p {
+  margin: 0;
+  font-size: var(--ppt-body-text);
+  line-height: 1.36;
+}
+
+.hibou-boundary-stamps {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.hibou-boundary-stamps > div,
+.hibou-license-slip,
+.hibou-evidence-slip {
+  padding: 13px;
+  border: 2px solid;
+  border-radius: 10px;
+}
+
+.hibou-boundary-stamps strong,
+.hibou-boundary-stamps span,
+.hibou-license-slip strong,
+.hibou-evidence-slip strong {
+  display: block;
+  font-size: var(--ppt-body-text);
+}
+
+.hibou-boundary-stamps .is-supported,
+.hibou-license-slip.is-supported,
+.hibou-evidence-slip.is-supported {
+  color: var(--green);
+  background: #e7f3ec;
+  border-color: #9bcab8;
+}
+
+.hibou-boundary-stamps .is-unclear,
+.hibou-license-slip.is-unclear {
+  color: #9b5228;
+  background: #fff0e4;
+  border-color: #e9b08b;
+}
+
+.hibou-boundary-visual {
+  display: grid;
+  grid-template-rows: 458px 1fr;
+  gap: 8px;
+  min-width: 0;
+  min-height: 0;
+}
+
+.hibou-boundary-visual > svg {
+  width: 100%;
+  height: 100%;
+}
+
+.hibou-applicability-layout {
+  display: grid;
+  grid-template-columns: 930px minmax(0, 1fr);
+  gap: 22px;
+}
+
+.hibou-decision-desk {
+  position: relative;
+  min-width: 0;
+  min-height: 0;
+}
+
+.hibou-decision-desk > svg {
+  width: 100%;
+  height: 100%;
+}
+
+.hibou-app-controls {
+  position: absolute;
+  left: 54px;
+  bottom: 26px;
+  display: flex;
+  gap: 12px;
+}
+
+.hibou-app-controls > div {
+  display: flex;
+  gap: 6px;
+}
+
+.hibou-app-controls button {
+  padding-inline: 10px;
+}
+
+.hibou-decision-slip {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 16px;
+}
+
+.hibou-choice-label {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 14px;
+  border-bottom: 2px solid #d5cdbd;
+  font-size: var(--ppt-body-text);
+  line-height: 1.3;
+  min-height: 48px;
+}
+
+.hibou-choice-label strong {
+  color: var(--blue);
+  font-size: var(--ppt-body-heading);
+}
+
+.hibou-evidence-slip.is-unsupported {
+  color: var(--red);
+  background: #f9e8eb;
+  border-color: #de9aa5;
+}
+
+.hibou-evidence-slip p,
+.hibou-license-slip p {
+  margin: 7px 0 0;
+  color: var(--ink);
+  font-size: var(--ppt-body-text);
+  line-height: 1.32;
+}
+
+.hibou-judgment {
+  padding: 14px 16px;
+  color: var(--blue);
+  background: #eef4f8;
+  border-left: 8px solid var(--blue);
+  border-radius: 8px;
+  font-size: var(--ppt-body-heading);
+  line-height: 1.25;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hibou-cover-scene *,
+  .hibou-stage * {
+    animation-duration: .01ms !important;
+    transition-duration: .01ms !important;
+  }
+}
