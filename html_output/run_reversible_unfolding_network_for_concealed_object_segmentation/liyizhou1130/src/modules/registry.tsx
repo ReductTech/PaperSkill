@@ -1,0 +1,58 @@
+import React from 'react';
+import { ExampleSlider } from './exampleSlider';
+import { Run1 } from './run-1';
+import { Run10 } from './run-10';
+import { Run2 } from './run-2';
+import { Run3 } from './run-3';
+import { Run4 } from './run-4';
+import { Run4b } from './run-4b';
+import { Run5 } from './run-5';
+import { Run6 } from './run-6';
+import { Run7 } from './run-7';
+import { Run8 } from './run-8';
+import { Run9 } from './run-9';
+import { KitPreview } from './run-kit';
+import { RunNew } from './run-new';
+import { RunOld } from './run-old';
+import { RunScene1 } from './run-scene-1';
+import { RunScene10 } from './run-scene-10';
+import { RunScene2 } from './run-scene-2';
+import { RunScene3 } from './run-scene-3';
+import { RunScene4 } from './run-scene-4';
+import { RunScene5 } from './run-scene-5';
+import { RunScene6 } from './run-scene-6';
+import { RunScene7 } from './run-scene-7';
+import { RunScene8 } from './run-scene-8';
+import { RunScene9 } from './run-scene-9';
+
+export interface WidgetProps {
+  chapterId: string;
+  moduleId: string;
+}
+
+export const widgetRegistry: Record<string, React.FC<WidgetProps>> = {};
+widgetRegistry['example-slider'] = ExampleSlider;
+widgetRegistry['run-1'] = Run1;
+widgetRegistry['run-10'] = Run10;
+widgetRegistry['run-2'] = Run2;
+widgetRegistry['run-3'] = Run3;
+widgetRegistry['run-4'] = Run4;
+widgetRegistry['run-4b'] = Run4b;
+widgetRegistry['run-5'] = Run5;
+widgetRegistry['run-6'] = Run6;
+widgetRegistry['run-7'] = Run7;
+widgetRegistry['run-8'] = Run8;
+widgetRegistry['run-9'] = Run9;
+widgetRegistry['run-kit'] = KitPreview;
+widgetRegistry['run-new'] = RunNew;
+widgetRegistry['run-old'] = RunOld;
+widgetRegistry['run-scene-1'] = RunScene1;
+widgetRegistry['run-scene-10'] = RunScene10;
+widgetRegistry['run-scene-2'] = RunScene2;
+widgetRegistry['run-scene-3'] = RunScene3;
+widgetRegistry['run-scene-4'] = RunScene4;
+widgetRegistry['run-scene-5'] = RunScene5;
+widgetRegistry['run-scene-6'] = RunScene6;
+widgetRegistry['run-scene-7'] = RunScene7;
+widgetRegistry['run-scene-8'] = RunScene8;
+widgetRegistry['run-scene-9'] = RunScene9;
