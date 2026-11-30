@@ -1,0 +1,153 @@
+/* Paper-specific overrides. This is the ONLY stylesheet the generator edits.
+   Semantic color roles stay fixed (contract §5): --blue = guidance/current,
+   --green = success/paper method, --red = failure/old, --orange = emphasis,
+   --purple = auxiliary. Only the tailor-shop scene neutrals live here. */
+
+:root {
+  --paper-scene-bg: #f5f8f0;
+  --paper-scene-ground: #b8c9a7;
+  --paper-scene-depth: #76906a;
+  --paper-scene-wood: #92400e;
+  --paper-scene-mark: #f07e47;
+  --paper-scene-ink: #21324a;
+  --paper-scene-muted: #68778f;
+}
+
+/* The analogy canvas keeps the quiet field even on light cards. */
+.analogy-visual canvas,
+.module-body canvas {
+  background: var(--paper-scene-bg);
+}
+
+/* Chapter number accent uses the workshop wood tone for the secant rule. */
+.chap-title {
+  border-bottom-color: var(--paper-scene-ground);
+}
+
+.chap-title .num {
+  color: var(--paper-scene-wood);
+}
+
+/* Only the paper-specific scene colours differ from the shared UI. */
+.hero .bg-side-canvas {
+  background: var(--paper-scene-bg);
+}
+
+/* ---------- 关键概念标注 ---------- */
+/* 正文中的核心术语用记号笔式高亮，便于扫读时定位。 */
+mark.term {
+  background: linear-gradient(transparent 55%, #ffe08a 55%);
+  color: #16233a;
+  font-weight: 600;
+  padding: 0 1px;
+  border-radius: 2px;
+}
+/* ---------- 关键句强调 ---------- */
+/* 二级强调：关键句加粗，配淡蓝底纹，与一级的黄色记号区分。 */
+.module-desc b,
+.cb-text b,
+.fe-lead b {
+  font-weight: 800;
+  color: #16325c;
+  background: #e6eefc;
+  padding: 2px 6px;
+  border-radius: 3px;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+/* ---------- 正文内公式 ---------- */
+/* 行内公式与正文区分：衬线斜体、浅底、细边。 */
+.module-desc code,
+.cb-text code,
+.fe-lead code {
+  font-family: "Cambria Math", "STIX Two Math", "Times New Roman", serif;
+  font-style: italic;
+  font-size: 1.02em;
+  color: #17325c;
+  background: #f2f5fb;
+  border: 1px solid #dfe6f2;
+  border-radius: 3px;
+  padding: 0 5px;
+  margin: 0 2px;
+  white-space: nowrap;
+}
+/* ---------- 公式块版式 ---------- */
+.formula-explain {
+  background: #ffffff;
+  border: 1px solid #d7deea;
+  border-radius: 14px;
+  padding: 18px 22px 16px;
+  margin: 18px 0 10px;
+  box-shadow: 0 1px 0 rgba(33, 50, 74, 0.04);
+}
+.fe-hint {
+  display: inline-block;
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  color: #68778f;
+  background: #f5f8f0;
+  border: 1px solid #e3e9dc;
+  border-radius: 999px;
+  padding: 3px 10px;
+  margin-bottom: 10px;
+}
+.fe-lead {
+  font-size: 15px;
+  line-height: 1.7;
+  color: #21324a;
+  margin: 0 0 12px;
+}
+.fe-formula {
+  background: #f7f9fc;
+  border: 1px solid #dfe6f2;
+  border-radius: 10px;
+  padding: 16px 20px;
+  font-family: "Cambria Math", "STIX Two Math", "Times New Roman", serif;
+  font-size: 21px;
+  letter-spacing: 0.3px;
+  color: #17325c;
+  overflow-x: auto;
+}
+.fe-formula .fe-formula-sym {
+  border-bottom: 1.5px dashed #9fb0c7;
+  border-radius: 3px;
+  padding: 0 2px;
+  transition: background 0.15s ease;
+}
+.fe-formula .fe-formula-sym:hover { background: #e8effb; }
+.fe-formula .fe-formula-sym.active { background: #27446e; color: #fff; border-bottom-color: #27446e; }
+.fe-explain {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  margin-top: 12px;
+  padding: 11px 14px;
+  background: #f5f8f0;
+  border-left: 3px solid #f07e47;
+  border-radius: 8px;
+}
+.fe-explain-sym {
+  font-family: "Cambria Math", "STIX Two Math", "Times New Roman", serif;
+  font-size: 18px;
+  font-weight: 700;
+  font-style: italic;
+  color: #27446e;
+  min-width: 54px;
+}
+.fe-explain-desc { font-size: 14px; line-height: 1.65; color: #21324a; }.formula-explain { text-align: left; }
+.formula-explain .fe-formula { text-align: center; }.formula-explain .fe-hint {
+  display: block;
+  width: max-content;
+  margin: 0 0 12px;
+}.formula-explain .fe-hint {
+  position: static;
+  display: block;
+  width: max-content;
+  margin: 0 0 10px;
+}
+.formula-explain .fe-formula {
+  display: block;
+  width: fit-content;
+  max-width: 100%;
+  margin: 4px auto 14px;
+}
