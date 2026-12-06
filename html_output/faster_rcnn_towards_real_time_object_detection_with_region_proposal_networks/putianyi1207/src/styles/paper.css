@@ -1,0 +1,427 @@
+/* Paper-specific overrides and the tutorial-wide fishing scene kit.
+   Semantic roles from tokens.css stay untouched:
+   --blue = 引导/当前, --green = 论文方法/成功, --red = 旧方法/失败,
+   --orange = 阈值/用户强调, --purple = 辅助机制. */
+
+:root {
+  --pond-water: #e9f0e1;
+  --pond-deep: #cddcc2;
+  --pond-grid: rgba(39, 68, 110, 0.16);
+  --bank-sand: #d9c9a8;
+  --hull: #92400e;
+  --scene-ink: #21324a;
+  --fc-muted: #68778f;
+  --fc-border: #d7deea;
+  /* 正文互动模块按 1472×622 的设计坐标绘制，字号沿用该比例尺。 */
+  --ppt-body-text: 28px;
+  --ppt-body-heading: 34px;
+  --ppt-body-emphasis: 44px;
+}
+
+/* ---------- shared layout ---------- */
+.fc-root {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  font-size: var(--ppt-body-text);
+  line-height: 1.4;
+  color: var(--scene-ink);
+  overflow: hidden;
+}
+.fc-root *,
+.fc-root *::before,
+.fc-root *::after { box-sizing: border-box; }
+.fc-h {
+  font-size: var(--ppt-body-heading);
+  font-weight: 700;
+  line-height: 1.24;
+  letter-spacing: 0.2px;
+}
+.fc-big {
+  font-size: var(--ppt-body-emphasis);
+  font-weight: 700;
+  line-height: 1.14;
+  font-variant-numeric: tabular-nums;
+}
+.fc-muted { color: var(--fc-muted); }
+.fc-num { font-variant-numeric: tabular-nums; }
+.fc-note { color: var(--fc-muted); }
+.fc-panel {
+  background: #fff;
+  border: 1px solid var(--fc-border);
+  border-radius: 16px;
+  padding: 14px 18px;
+}
+.fc-col { display: flex; flex-direction: column; }
+.fc-row { display: flex; align-items: center; }
+.fc-abs { position: absolute; }
+.fc-svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.fc-press { cursor: pointer; }
+.fc-press:focus-visible { outline: 4px solid var(--orange); outline-offset: 4px; }
+
+/* ---------- controls ---------- */
+.fc-btn {
+  font: inherit;
+  font-size: var(--ppt-body-text);
+  line-height: 1.2;
+  padding: 8px 18px;
+  border-radius: 999px;
+  border: 1px solid var(--fc-border);
+  background: #fff;
+  color: var(--scene-ink);
+  cursor: pointer;
+}
+.fc-btn:hover { border-color: var(--blue); }
+.fc-btn[aria-pressed="true"] {
+  border-color: var(--blue);
+  background: rgba(39, 68, 110, 0.1);
+  font-weight: 700;
+}
+.fc-btn:focus-visible { outline: 4px solid var(--orange); outline-offset: 3px; }
+.fc-btn:disabled { color: #a7b0c0; border-style: dashed; cursor: not-allowed; }
+.fc-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  font-size: var(--ppt-body-text);
+  background: none;
+  border: 0;
+  color: inherit;
+  cursor: pointer;
+  padding: 4px 0;
+  font-family: inherit;
+}
+.fc-switch:focus-visible { outline: 4px solid var(--orange); outline-offset: 3px; }
+.fc-track {
+  width: 74px;
+  height: 38px;
+  border-radius: 999px;
+  background: #dfe6ef;
+  border: 1px solid var(--fc-border);
+  position: relative;
+  flex: none;
+  transition: background 0.15s ease;
+}
+.fc-track.is-on { background: rgba(34, 141, 92, 0.55); border-color: var(--green); }
+.fc-knob {
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 1px 3px rgba(33, 50, 74, 0.35);
+  transition: transform 0.15s ease;
+}
+.fc-track.is-on .fc-knob { transform: translateX(36px); }
+.fc-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 34px;
+  background: transparent;
+  accent-color: var(--blue);
+  cursor: pointer;
+}
+.fc-slider:focus-visible { outline: 3px solid var(--orange); outline-offset: 4px; }
+.fc-slider::-webkit-slider-runnable-track {
+  height: 8px;
+  border-radius: 999px;
+  background: #dfe6ef;
+}
+.fc-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 30px;
+  height: 30px;
+  margin-top: -11px;
+  border-radius: 50%;
+  background: var(--blue);
+  border: 3px solid #fff;
+  box-shadow: 0 1px 4px rgba(33, 50, 74, 0.4);
+}
+.fc-slider.is-orange { accent-color: var(--orange); }
+.fc-slider.is-orange::-webkit-slider-thumb { background: var(--orange); }
+
+/* ---------- feedback ---------- */
+.fc-fb {
+  border-left: 8px solid var(--blue);
+  background: rgba(39, 68, 110, 0.07);
+  border-radius: 10px;
+  padding: 10px 16px;
+  min-height: 96px;
+  display: flex;
+  align-items: center;
+}
+.fc-fb.is-good { border-left-color: var(--green); background: rgba(34, 141, 92, 0.09); }
+.fc-fb.is-bad { border-left-color: var(--red); background: rgba(196, 63, 82, 0.09); }
+.fc-fb.is-warn { border-left-color: var(--orange); background: rgba(240, 126, 71, 0.12); }
+
+/* ---------- charts ---------- */
+.fc-axis { stroke: var(--fc-border); stroke-width: 2; }
+.fc-gridline { stroke: #eef2f7; stroke-width: 2; }
+.fc-tick { fill: var(--fc-muted); font-size: var(--ppt-body-text); }
+.fc-axislabel { fill: var(--fc-muted); font-size: var(--ppt-body-text); }
+.fc-chartlabel { fill: var(--scene-ink); font-size: var(--ppt-body-text); font-variant-numeric: tabular-nums; }
+.fc-chartlabel-b { fill: var(--scene-ink); font-size: var(--ppt-body-text); font-weight: 700; font-variant-numeric: tabular-nums; }
+
+/* ---------- legend ---------- */
+.fc-legend {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  flex-wrap: wrap;
+  color: var(--fc-muted);
+}
+.fc-dot {
+  display: inline-block;
+  width: 16px;
+  height: 16px;
+  border-radius: 4px;
+  margin-right: 8px;
+  vertical-align: -2px;
+}
+
+/* ---------- formula ---------- */
+.fc-formula {
+  font-size: var(--ppt-body-emphasis);
+  line-height: 1.34;
+  letter-spacing: 0.4px;
+  font-variant-numeric: tabular-nums;
+}
+.fc-formula .sym { font-style: italic; }
+.fc-formula-note { font-size: var(--ppt-body-text); color: var(--fc-muted); }
+
+/* ---------- scene drawing helpers ---------- */
+.fc-water { fill: var(--pond-water); }
+.fc-deep { fill: var(--pond-deep); }
+.fc-bank { fill: var(--bank-sand); }
+.fc-grid { stroke: var(--pond-grid); stroke-width: 1; }
+.fc-hull { fill: var(--hull); }
+.fc-hook { fill: none; stroke: var(--blue); stroke-width: 4; stroke-linecap: round; }
+.fc-line { stroke: var(--blue); stroke-width: 3; fill: none; }
+.fc-line-thin { stroke: var(--fc-border); stroke-width: 2; fill: none; }
+.fc-box-old { fill: rgba(196, 63, 82, 0.08); stroke: var(--red); stroke-width: 3; }
+.fc-box-new { fill: rgba(34, 141, 92, 0.1); stroke: var(--green); stroke-width: 3; }
+.fc-box-anchor { fill: rgba(39, 68, 110, 0.04); stroke: var(--blue); stroke-width: 2; stroke-dasharray: 8 6; }
+.fc-box-best { fill: rgba(240, 126, 71, 0.14); stroke: var(--orange); stroke-width: 5; }
+.fc-label { fill: var(--scene-ink); font-size: var(--ppt-body-text); }
+.fc-label-b { fill: var(--scene-ink); font-size: var(--ppt-body-text); font-weight: 700; }
+.fc-label-sm { fill: var(--fc-muted); font-size: 24px; }
+.fc-keptlist { display: flex; flex-direction: column; gap: 6px; }
+.fc-keptrow {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 6px 12px;
+  border-radius: 8px;
+  background: rgba(39, 68, 110, 0.06);
+  font-variant-numeric: tabular-nums;
+}
+.fc-keptrow.is-dup { background: rgba(196, 63, 82, 0.1); }
+
+/* ---------- 1.0 兼容：反馈语义类（1.0 只提供 .good/.bad） ---------- */
+.feedback.is-good { color: var(--green); background: var(--green-soft); border-left-color: var(--green); font-style: normal; }
+.feedback.is-bad { color: var(--red); background: var(--red-soft); border-left-color: var(--red); font-style: normal; }
+.feedback.is-warn { color: var(--orange); background: var(--orange-soft); border-left-color: var(--orange); font-style: normal; }
+
+/* ---------- 1.0 兼容：公式符号提示 ---------- */
+.formula-symbols { display: inline; }
+.formula-symbol { border-bottom: 1px dashed var(--line-2); cursor: help; padding: 0 1px; }
+.formula-symbol:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; border-radius: 3px; }
+.formula-symbol-tooltip {
+  position: fixed; z-index: 60; max-width: 260px; padding: 8px 10px;
+  background: var(--ink); color: #fff; font-size: 13px; line-height: 1.55;
+  border-radius: 8px; box-shadow: 0 8px 24px rgba(15,23,42,.28);
+}
+/* ---------- 固定导航条遮挡修正 ----------
+   components.css 把 .slide-nav 固定在视口底部，但 .slide-main 只留了 56px 底部留白，
+   章节末尾的 three-item 要点卡会被压在导航条下面。这里补足留白（paper.css 最后加载，覆盖生效）。 */
+.slide-main { padding-bottom: 112px; }
+@media (max-width: 720px) {
+  .slide-main { padding-bottom: 132px; }
+}
+/* ---------- 讲解框（正常流排版，不绝对定位，避免与其它模块重叠） ---------- */
+.note-card {
+  border: 1px solid var(--fc-border);
+  border-radius: 16px;
+  background: #fff;
+  padding: 18px 20px 20px;
+}
+.note-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 18px;
+  margin-bottom: 14px;
+}
+.note-lead {
+  font-size: 26px;
+  line-height: 1.55;
+  color: var(--ink);
+  max-width: 1080px;
+}
+.note-body { display: grid; gap: 12px; }
+.note-sec {
+  border: 1px solid #e4ecf5;
+  border-radius: 12px;
+  background: #fafcff;
+  padding: 12px 16px 14px;
+}
+.note-h {
+  margin: 0 0 6px;
+  font-size: 26px;
+  font-weight: 700;
+  color: var(--blue);
+  line-height: 1.3;
+}
+.note-brief {
+  margin: 0;
+  font-size: 25px;
+  line-height: 1.55;
+  color: var(--ink-2);
+}
+.note-p {
+  margin: 10px 0 0;
+  font-size: 24px;
+  line-height: 1.72;
+  color: #3a4a5f;
+}
+/* 讲解框标题行的开关不要被挤成竖排 */
+.note-head .fc-switch { flex: 0 0 auto; white-space: nowrap; align-self: flex-start; }
+/* ---------- 模块讲解（长段落 + 术语高亮），对齐参照项目的写法 ---------- */
+.module-desc { line-height: 1.75; }
+.module-desc br { content: ''; }
+.module-desc mark.term {
+  background: rgba(39, 68, 110, 0.10);
+  color: var(--blue);
+  padding: 0 4px;
+  border-radius: 4px;
+  font-weight: 600;
+}
+.module-desc b { color: var(--ink); font-weight: 700; }
+/* 自动测高后不再依赖裁剪：溢出内容由 FcFrame 拉长卡片承载，这里禁用根容器裁剪 */
+.fc-root { overflow: visible; }
+/* 模板公式卡：提示语原本绝对定位在左上角，会压住第一行引导语；改为正常流置顶 */
+.formula-explain .fe-hint {
+  position: static;
+  display: block;
+  margin: 0 0 8px;
+  text-align: left;
+}
+/* 窄屏：要点卡之间的箭头在模板里被旋转 90°，其包围盒会压住图标与标题；窄屏直接隐藏 */
+@media (max-width: 768px) {
+  .et-arrow { display: none; }
+  .et-icon { font-size: 22px; }
+}
+/* 公式块统一成卡片：与画布/面板同一套边框与圆角，不再以裸文本贴在卡片底部 */
+.fc-formula-card {
+  height: 100%;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 10px;
+  padding: 14px 26px;
+  background: #fff;
+  border: 1px solid #dbe4ef;
+  border-radius: 16px;
+  box-shadow: 0 2px 10px rgba(28, 54, 90, 0.05);
+}
+.fc-formula-card .fc-formula {
+  display: flex;
+  justify-content: center;
+  gap: 84px;
+}
+.fc-formula-card .fc-formula-note {
+  text-align: center;
+}
+/* 左侧目录最后一项会被固定底部导航压住：留出滚动余量 */
+.slide-sidebar { padding-bottom: 104px; }
+.slide-sidebar-nav { padding-bottom: 24px; }
+/* 讲解段落更紧凑：行距 1.75→1.62，段间空白随之收窄 */
+.module-desc { line-height: 1.62; }
+
+/* 页面讲解卡：正常流排版，一页可并列多张，高度随内容增长 */
+.page-note {
+  border: 1px solid #dbe4ef;
+  border-radius: 16px;
+  background: linear-gradient(180deg, #fbfdff 0%, #ffffff 100%);
+  padding: 18px 22px 16px;
+}
+.page-note-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 8px;
+}
+.page-note-title {
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--blue);
+  letter-spacing: 0.2px;
+}
+.page-note-head .fc-switch { flex: 0 0 auto; white-space: nowrap; }
+.page-note-lead {
+  margin: 0 0 10px;
+  font-size: 25px;
+  line-height: 1.6;
+  color: var(--ink-2);
+}
+.page-note-list {
+  margin: 0;
+  padding-left: 26px;
+  display: grid;
+  gap: 8px;
+}
+.page-note-list li {
+  font-size: 24px;
+  line-height: 1.62;
+  color: #3a4a5f;
+}
+/* 自测卡：与讲解卡同属正文模块，正常流排版 */
+.quiz-card { display: grid; gap: 10px; }
+.quiz-item { border: 1px solid #dbe4ef; border-radius: 12px; background: #fff; padding: 12px 16px; }
+.quiz-q {
+  display: flex; align-items: center; gap: 12px; width: 100%;
+  background: none; border: 0; padding: 0; cursor: pointer; text-align: left;
+  font-size: 26px; font-weight: 600; color: var(--ink);
+}
+.quiz-idx {
+  flex: 0 0 auto; width: 34px; height: 34px; border-radius: 50%;
+  display: grid; place-items: center; font-size: 22px;
+  background: rgba(39, 68, 110, 0.10); color: var(--blue);
+}
+.quiz-mark { margin-left: auto; color: var(--blue); font-size: 28px; }
+.quiz-a {
+  margin: 10px 0 0 46px; font-size: 24px; line-height: 1.65; color: #3a4a5f;
+}
+/* 互斥选择（分段控件）：替代并排的两个开关，避免用户选两次 */
+.seg {
+  display: inline-flex;
+  padding: 5px;
+  gap: 5px;
+  background: #eef2f7;
+  border-radius: 999px;
+}
+.seg-btn {
+  border: 0;
+  background: transparent;
+  padding: 10px 20px;
+  border-radius: 999px;
+  font-size: 24px;
+  color: var(--ink-2);
+  cursor: pointer;
+  transition: background 220ms ease, color 220ms ease, box-shadow 220ms ease;
+}
+.seg-btn b { font-weight: 700; }
+.seg-btn.is-on {
+  background: #fff;
+  color: var(--ink);
+  font-weight: 700;
+  box-shadow: 0 2px 8px rgba(28, 54, 90, 0.12);
+}
+/* 公式卡：多行公式之间留白，避免挤成一段 */
+.fe-formula { line-height: 2.05; }
+.fe-lead { margin-bottom: 12px; line-height: 1.7; }
