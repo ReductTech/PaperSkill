@@ -1,0 +1,111 @@
+/* Chapter 9: paired plates share the same margins, scales, and reading order. */
+.cp9-lab, .ca9-lab {
+  --plate-ink: #332a3c;
+  --plate-note: #645c69;
+  --plate-rule: #ddd5e3;
+  color: var(--plate-ink);
+}
+.co-widget p.cp9-intro { margin: 0 0 17px; line-height: 1.72; max-width: 52em; font-size: clamp(16px,1.4vw,20px); }
+.cp9-plate, .ca9-plate {
+  border: 1px solid var(--plate-rule); background: #fdfbf8;
+  border-radius: 15px; overflow: hidden;
+}
+.cp9-tools, .ca9-key {
+  display: flex; flex-wrap: wrap; justify-content: space-between;
+  align-items: center; gap: 12px 18px;
+  padding: 14px clamp(14px,2vw,28px);
+  border-bottom: 1px solid var(--plate-rule); background: #f7f3f8;
+}
+.cp9-size { font-size: 17px; color: var(--plate-ink); }
+.cp9-size b { font-size: 22px; font-variant-numeric: tabular-nums; }
+.cp9-size > span { margin: 0 5px; color: #887c8f; }
+.cp9-actions, .ca9-tabs, .cp9-presets { display: flex; flex-wrap: wrap; align-items: center; gap: 7px; }
+.co-widget .cp9-lab .cp9-actions button, .co-widget .ca9-lab .ca9-tabs button {
+  border: 1px solid #b7a8c2; border-radius: 7px; background: #fffefa; color: #483553;
+  padding: 8px 14px; min-height: 42px; font-weight: 650; font-size: 16px;
+}
+.co-widget .cp9-lab .cp9-actions button.cp9-add, .co-widget .ca9-lab .ca9-tabs button[aria-pressed=true] {
+  background: #574066; border-color: #574066; color: #fff; box-shadow: none;
+}
+.co-widget .cp9-lab .cp9-actions button:not(:disabled):hover,
+.co-widget .ca9-lab .ca9-tabs button:hover { background: #eee6f3; color:#392846; border-color:#8a6b9c; }
+.co-widget .cp9-lab .cp9-actions button.cp9-add:hover:not(:disabled), .co-widget .ca9-lab .ca9-tabs button[aria-pressed=true]:hover { background:#463153; color:#fff; }
+.cp9-actions button span { font-size: 18px; }
+.cp9-matrices, .ca9-measures { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); }
+.cp9-panel, .ca9-measure { padding: clamp(14px,2vw,28px); min-width: 0; }
+.cp9-panel + .cp9-panel, .ca9-measure + .ca9-measure { border-left: 1px solid var(--plate-rule); }
+.cp9-panel { --cell: #a76d34; --highlight: #75461e; --cell-pale: #fff2df; }
+.cp9-panel[data-conditional=true] { --cell: #337565; --highlight: #1e4c43; --cell-pale: #eaf3ee; }
+.cp9-panel header { display: flex; align-items: baseline; flex-wrap: wrap; gap: 0 12px; }
+.cp9-panel header span:first-child { font-family: Georgia,'Times New Roman',serif; font-size: clamp(21px,2.3vw,32px); font-weight: 600; letter-spacing:-.045em; }
+.cp9-panel header span:last-child { font-size: 14px; color: var(--plate-note); }
+.cp9-reading { padding: 2px 0 9px; display:flex; align-items: baseline; gap: 7px; }
+.cp9-reading strong { font: normal clamp(36px,4.6vw,60px)/1.06 Georgia,'Times New Roman',serif; font-variant-numeric: lining-nums tabular-nums; color: var(--highlight); letter-spacing:-.045em; }
+.cp9-reading span, .cp9-equation { font-size: clamp(14px,1.2vw,17px); color: var(--plate-note); }
+.cp9-grid { display: grid; gap: 5px; align-content: start; margin:8px 0 12px; }
+.cp9-grid-row { display: grid; grid-template-columns: minmax(34px,auto) repeat(var(--cols),minmax(0,1fr)); gap:5px; align-items:center; }
+.cp9-grid-row > span { text-align:center; color:var(--plate-note); font-size:13px; }
+.cp9-grid-row > span:first-child { text-align:left; }
+.cp9-grid .cp9-columns span { font-variant-numeric:tabular-nums; white-space:nowrap; }
+.cp9-cell { position:relative; display:block; height:23px; background:var(--cell); border:1px solid var(--cell); border-radius:3px; }
+.cp9-cell::before {
+  content:''; position:absolute; inset:6px; max-width:42px;
+  background:repeating-linear-gradient(90deg,#ffffff78 0 2px,transparent 2px 5px);
+}
+.cp9-cell[data-reused=true]::before { display:none; }
+.cp9-cell[data-reused=true] { border:1px dashed #b8a183; background:transparent; }
+.cp9-cell[data-new=true] { animation: cp9-print .48s cubic-bezier(.18,.75,.24,1) both; }
+@keyframes cp9-print { from { transform:translateY(-5px); opacity:.15; } to { transform:translateY(0); opacity:1; } }
+.cp9-equation { border-top: 1px solid var(--plate-rule); padding-top:8px; }
+.co-widget p.cp9-verdict {
+  margin: 0; border-top: 1px solid var(--plate-rule); padding: 12px clamp(14px,2vw,28px);
+  color:#43354d; background:#f3eff5; font-size:clamp(16px,1.45vw,20px); line-height:1.7;
+}
+.cp9-presets { margin: 10px 0 0; gap: 4px 6px; }
+.cp9-presets > span { color: var(--plate-note); font-size:15px; margin-right:4px; }
+.co-widget .cp9-lab .cp9-presets button { border:0; border-radius:4px; min-height:38px; padding:4px 7px; font-size:15px; color:#604178; background:transparent; text-decoration:underline; text-decoration-thickness:1px; text-underline-offset:4px; }
+.cp9-detail { margin-top:12px; padding: 10px 0 2px; border-top:1px solid var(--plate-rule); }
+.cp9-detail summary { color:var(--plate-ink); font-size:clamp(16px,1.45vw,20px); font-weight:650; cursor:pointer; }
+.cp9-detail summary:focus-visible { outline:3px solid #b9a0d4; outline-offset:3px; }
+.cp9-detail .co-scroll { margin-top:10px; }
+.cp9-detail table caption { text-align:left; color:var(--plate-note); padding: 4px 0 8px; }
+.co-widget .cp9-detail p { color:var(--plate-note); font-size:16px; }
+.ca9-tabs { margin-bottom:12px; }
+.ca9-key { justify-content:flex-start; }
+.ca9-key > span { display:inline-flex; align-items:center; gap:8px; font-weight:650; font-size:clamp(15px,1.4vw,19px); }
+.ca9-key > span:nth-child(2) { color:#86778e; }
+.ca9-symbol { display:inline-block; width:10px; height:10px; border-radius:50%; background:#865b35; flex:none; }
+.ca9-symbol.ca9-b { width:9px; height:9px; border-radius:1px; transform:rotate(45deg); background:#70498a; }
+.ca9-measure-head { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:5px 10px; }
+.ca9-measure-head h4 { font-size:clamp(17px,1.6vw,23px); margin:0; color:var(--plate-ink); }
+.ca9-measure-head > span { display:flex; align-items:center; gap:7px; font-size:clamp(14px,1.15vw,17px); color:var(--plate-note); font-variant-numeric:tabular-nums; }
+.ca9-measure-head em { font-style:normal; }
+.ca9-scale { position:relative; height:25px; margin:19px 7px 0; }
+.ca9-baseline { position:absolute; left:0; right:0; height:9px; top:9px; border-top:1px solid #b5aeba; background:repeating-linear-gradient(to right,#b5aeba 0 1px,transparent 1px 12.5%); border-right:1px solid #b5aeba; }
+.ca9-interval { position:absolute; height:3px; top:8px; background:#856993; transition: left .45s ease,width .45s ease; }
+.ca9-pin { position:absolute; top:4px; width:12px; height:12px; translate:-50% 0; border: 2px solid #fdfbf8; outline:1px solid #865b35; transition:left .45s ease; }
+.ca9-pin.ca9-b { width:11px; height:11px; top:4px; outline-color:#70498a; }
+.ca9-axis { display:flex; justify-content:space-between; font:14px/1.2 Georgia,serif; color:var(--plate-note); font-variant-numeric:tabular-nums; }
+.ca9-change { margin-top:9px; color:#50375c; font:normal clamp(30px,3.6vw,48px)/1.12 Georgia,serif; letter-spacing:-.04em; }
+.ca9-change small { color:var(--plate-note); font:normal 15px/1.4 var(--font-sans, sans-serif); letter-spacing:0; }
+html[data-motion=off] .cp9-cell, html[data-motion=off] .ca9-interval, html[data-motion=off] .ca9-pin { animation:none; transition:none; }
+@media(max-width:600px){
+  .cp9-tools { gap:6px; }
+  .cp9-actions { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); width:100%; gap:6px; }
+  .co-widget .cp9-lab .cp9-actions button, .co-widget .ca9-lab .ca9-tabs button { font-size:15px; padding:7px 9px; }
+  .cp9-grid-row { grid-template-columns:minmax(26px,auto) repeat(var(--cols),minmax(0,1fr)); gap:3px; }
+  .cp9-grid-row > span { font-size:12px; }
+  .cp9-cell { height:19px; }
+  .cp9-panel { padding:12px 9px; }
+  .cp9-panel header { display:grid; gap:0; }
+  .cp9-reading { gap:4px; }
+  .ca9-measures { grid-template-columns:1fr; }
+  .ca9-measure + .ca9-measure { border-left:0; border-top:1px solid var(--plate-rule); }
+  .ca9-scale { margin-top:10px; }
+  .ca9-key { column-gap:8px; }
+}
+@media(prefers-reduced-motion:reduce) { .cp9-cell,.ca9-interval,.ca9-pin { animation:none; transition:none; } }
+@media(max-width:420px){
+  .co-widget .cp9-lab .cp9-actions button { white-space:nowrap; padding-inline:3px; }
+  .cp9-actions button span { display:none; }
+}
