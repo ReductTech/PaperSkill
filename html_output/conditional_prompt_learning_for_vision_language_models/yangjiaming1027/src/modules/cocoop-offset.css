@@ -1,0 +1,91 @@
+.co-offset {
+  --offset-green: #387769;
+  --offset-violet: #775594;
+  --offset-line: #dfd8e7;
+}
+.co-offset .offset-workbench {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(245px, .8fr);
+  margin: 16px 0 18px;
+  border: 1px solid var(--offset-line);
+  border-radius: 18px;
+  overflow: hidden;
+  background: #fcfafd;
+}
+.co-offset .offset-figure { margin: 0; min-width: 0; display: flex; flex-direction: column; justify-content: center; background: radial-gradient(ellipse at center, #fffdfd, #f2eef6); }
+.co-offset .offset-plot {
+  display: block;
+  width: 100%;
+  flex: 1 0 auto;
+  height: clamp(270px, 28vw, 332px);
+}
+.co-offset .offset-dot { cursor: grab; touch-action: none; }
+.co-offset .offset-plot[data-dragging=true] { cursor: grabbing; }
+.offset-node { font: 650 13px/1 sans-serif; text-anchor: middle; dominant-baseline: central; pointer-events: none; }
+.offset-figure figcaption {
+  display: flex;
+  justify-content: center;
+  gap: 8px 16px;
+  flex-wrap: wrap;
+  padding: 9px 12px 12px;
+  color: #594e62;
+  font-size: 15px;
+}
+.offset-key { display: inline-flex; align-items: center; gap: 6px; }
+.offset-key::before { content: ''; width: 10px; height: 10px; background: var(--offset-green); border-radius: 50%; }
+.offset-key:first-child::before { background: #f7f4f9; box-shadow: inset 0 0 0 1.5px #92899b; }
+.offset-controls {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 14px;
+  border-inline-start: 1px solid var(--offset-line);
+  padding: clamp(14px, 2vw, 26px);
+}
+.offset-readout { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: 6px; }
+.offset-readout output { color: var(--offset-violet); font: 650 20px/1.35 var(--ui-font-mono); font-variant-numeric: tabular-nums; }
+.offset-controls label { display: grid; grid-template-columns: auto 1fr; gap: 2px 8px; align-items: center; }
+.offset-controls input[type=range] { grid-column: 1 / -1; width: 100%; margin: 3px 0; background: linear-gradient(90deg, #dbd0e4, #8b66aa) center / 100% 5px no-repeat; }
+.offset-controls output { text-align: right; font-variant-numeric: tabular-nums; }
+.offset-presets { display: flex; gap: 8px; flex-wrap: wrap; }
+.co-offset .offset-challenge { padding: 15px clamp(12px, 2vw, 22px); border: 1px solid var(--offset-line); border-radius: 14px; }
+.co-offset .offset-challenge .co-choice { margin: 0 0 12px; }
+.co-offset .offset-relation { margin-top: 10px; }
+.offset-verdict { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; }
+.offset-verdict strong { color: var(--offset-green); }
+@media(max-width: 740px) {
+  .co-offset .offset-workbench { grid-template-columns: 1fr; }
+  .offset-controls { border-inline-start: 0; border-top: 1px solid var(--offset-line); gap: 10px; }
+}
+.offset-dot:focus-visible { outline: none; }
+.offset-dot:focus-visible .offset-halo { stroke: #4f396d; stroke-width: 2.5; stroke-opacity: 1; }
+.offset-trace { display: grid; gap: 4px; border-top: 1px solid var(--offset-line); padding-top: 10px; color: #51445b; }
+.offset-trace span { font-variant-numeric: tabular-nums; }
+@keyframes draw-offset-measure { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@media(prefers-reduced-motion: no-preference) {
+  html:not([data-motion=off]) .offset-measure { stroke-dasharray: 1; animation: draw-offset-measure .42s ease-out both; }
+}
+.co-offset .offset-return { margin-top: 10px; }
+.offset-components path {
+  fill: none;
+  stroke-width: 2.5;
+  stroke-linecap: round;
+}
+.offset-guided-trace {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 5px 14px;
+  padding: 10px 12px;
+  border-top: 1px solid #e3dce7;
+  background: #fffdfbf2;
+  color: #564a60;
+  font-size: var(--co-note-size);
+  font-variant-numeric: tabular-nums;
+}
+.offset-leg { display: inline-flex; align-items: center; gap: 5px; }
+.offset-leg::before { content: ''; width: 12px; height: 3px; border-radius: 4px; background: #8a659d; }
+.offset-leg[data-axis=y]::before { width: 3px; height: 12px; background: #3b8174; }
+.offset-dot[aria-pressed=true] .offset-halo { stroke-width: 1.8; }
