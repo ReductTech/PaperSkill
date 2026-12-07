@@ -1,0 +1,150 @@
+/* Paper-specific styles for the FiDeSR tutorial (darkroom-enlarging theme).
+   Framework styles live in components.css / presentation.css and are not edited here.
+   Semantic roles stay as defined in tokens.css:
+   --blue = guidance/current, --green = paper method/success, --red = failure/old,
+   --orange = user-controlled emphasis, --purple = auxiliary mechanism. */
+
+:root {
+  --fd-table: #eef1e6;
+  --fd-paper: #fbfaf4;
+  --fd-paper-edge: #e3e0d2;
+  --fd-tray: #cfdcc4;
+  --fd-safelight: #76906a;
+  --fd-rope: #92400e;
+  --fd-ink: #21324a;
+  --fd-muted: #68778f;
+  --fd-line: #d7deea;
+}
+
+/* ---------- shared scene grammar ---------- */
+
+.fd-split { display: grid; grid-template-columns: minmax(0, 1.62fr) minmax(0, 1fr); gap: 20px; height: 100%; }
+.fd-split-even { grid-template-columns: minmax(0, 1.02fr) minmax(0, 1fr); }
+.fd-split-left { grid-template-columns: minmax(0, 1fr) minmax(0, 1.34fr); }
+.fd-split-wide { grid-template-columns: minmax(0, 1.9fr) minmax(0, 1fr); }
+.fd-stack { display: grid; grid-template-rows: minmax(0, 1fr) auto; gap: 16px; height: 100%; }
+
+.fd-stage {
+  position: relative;
+  min-width: 0;
+  min-height: 0;
+  border-radius: 24px;
+  background: var(--fd-table);
+  overflow: hidden;
+}
+.fd-stage > svg { display: block; width: 100%; height: 100%; }
+
+.fd-hint {
+  position: absolute;
+  left: 20px;
+  right: 20px;
+  bottom: 14px;
+  padding: 6px 16px;
+  border-radius: 12px;
+  background: #fffdf6e6;
+  color: #3c5063;
+  font-size: var(--ppt-body-text);
+  font-weight: 640;
+  text-align: center;
+  line-height: 1.28;
+}
+
+.fd-side {
+  min-width: 0;
+  min-height: 0;
+  box-sizing: border-box;
+  padding: 14px 22px 12px;
+  border: 1px solid #e1e7ef;
+  border-radius: 22px;
+  background: #fdfcf9;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  color: var(--fd-ink);
+  overflow: hidden;
+}
+
+.fd-overline {
+  font-size: var(--ppt-body-heading);
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  line-height: 1.2;
+  color: var(--fd-ink);
+}
+
+.fd-readout {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 2px 0;
+  border-bottom: 1px dashed var(--fd-line);
+  font-size: var(--ppt-body-text);
+  color: var(--fd-muted);
+}
+.fd-readout b { font-size: var(--ppt-body-text); font-weight: 800; color: var(--fd-ink); }
+.fd-readout.is-focal b { font-size: var(--ppt-body-emphasis); line-height: 1; }
+
+.fd-control { display: flex; flex-direction: column; gap: 6px; font-size: var(--ppt-body-text); color: var(--fd-muted); }
+.fd-control > span { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; }
+.fd-control b { color: var(--fd-ink); font-size: var(--ppt-body-text); font-weight: 800; }
+.fd-control input[type="range"] {
+  height: 18px;
+  margin: 0;
+  background-size: 100% 6px;
+  background-repeat: no-repeat;
+  background-position: center;
+}
+
+.fd-feedback {
+  margin: 0;
+  padding: 8px 14px;
+  border-radius: 12px;
+  font-size: var(--ppt-body-text);
+  font-weight: 620;
+  line-height: 1.3;
+  border: 1px solid transparent;
+}
+.fd-feedback.is-mid { background: var(--blue-soft); border-color: #c3d2e8; color: #1d3557; }
+.fd-feedback.is-success { background: var(--green-soft); border-color: #b4dcc8; color: #186245; }
+.fd-feedback.is-warning { background: var(--orange-soft); border-color: #f3c7ae; color: #8a4415; }
+.fd-feedback.is-bad { background: var(--red-soft); border-color: #e8bcc4; color: #8c2635; }
+
+.fd-note { font-size: var(--ppt-body-text); line-height: 1.24; color: var(--fd-muted); margin: 0; }
+
+.fd-tags { display: flex; flex-wrap: wrap; gap: 8px; }
+.fd-tag {
+  padding: 3px 12px;
+  white-space: nowrap;
+  border-radius: 999px;
+  border: 1px solid var(--fd-line);
+  background: #fff;
+  color: var(--fd-muted);
+  font-size: var(--ppt-body-text);
+  font-weight: 700;
+  line-height: 1.2;
+}
+.fd-tag.is-on { border-color: var(--orange); background: var(--orange-soft); color: #8a4415; }
+.fd-tag.is-active { border-color: var(--blue); background: var(--blue-soft); color: #1d3557; }
+
+.fd-legend { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: var(--ppt-body-text); color: var(--fd-muted); }
+.fd-legend i { display: inline-block; width: 18px; height: 10px; border-radius: 3px; margin-right: 8px; vertical-align: middle; }
+
+.fd-bars { display: flex; flex-direction: column; gap: 8px; }
+.fd-bar { display: grid; grid-template-columns: 110px minmax(0, 1fr) 120px; align-items: center; gap: 10px; font-size: var(--ppt-body-text); color: var(--fd-muted); }
+.fd-bar-track { display: block; height: 18px; border-radius: 999px; background: #edf0f5; overflow: hidden; }
+.fd-bar-fill { display: block; height: 100%; border-radius: 999px; background: var(--blue); }
+.fd-bar b { color: var(--fd-ink); font-weight: 800; text-align: right; }
+
+.fd-figure { display: block; width: 100%; border-radius: 14px; border: 1px solid var(--fd-line); background: #fff; }
+
+/* cover widgets */
+.fd-cover { width: 100%; height: 100%; display: grid; place-items: stretch; }
+.fd-cover > svg { width: 100%; height: 100%; display: block; }
+
+/* Cover fit for this paper's 94-character title: tighten the venue/subtitle leading
+   so the header block stays inside its 190 px slot without touching framework CSS. */
+.ppt-cover-top .ppt-type-small { line-height: 1.35; }
+.ppt-cover-top .ppt-type-subtitle { line-height: 1.35; }
+.ppt-cover-panel-heading .ppt-type-small { line-height: 1.3; }
+.ppt-cover-footer .ppt-type-small { line-height: 1.3; }
