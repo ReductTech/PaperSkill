@@ -1,0 +1,626 @@
+/* Paper-specific overrides. This is the ONLY stylesheet the generator edits.
+   Keep the semantic color roles from tokens.css stable (see contract.md §5):
+   --blue = guidance/current, --green = success/paper method, --red = failure/old,
+   --orange = emphasis, --purple = auxiliary. Only append metaphor scene colors
+   or tune scene backgrounds here. Do NOT rewrite tokens.css / components.css. */
+
+:root {
+  --paper-scene-bg: #f7f3e8;
+  --print-linen: #d9c9a6;
+  --print-wood: #8c6b3f;
+  --print-card: #fffdf6;
+  --print-stain-a: #c16ca0;
+  --print-stain-b: #7657b7;
+}
+
+.ppt-cover-top .ppt-type-subtitle:empty {
+  display: none;
+}
+
+.ppt-cover .ppt-cover-top.is-very-long-title .ppt-type-display,
+.ppt-cover .ppt-cover-top.is-long-title .ppt-type-display {
+  line-height: 1.35;
+}
+
+.ppt-cover-top > .ppt-type-small {
+  display: none;
+}
+
+.ci-cover-scene,
+.ci-cover-scene svg,
+.ci-gap-layout,
+.ci-io-layout,
+.ci-io-visual,
+.ci-qkv-layout,
+.ci-guidance-layout,
+.ci-adain-layout,
+.ci-classes-layout,
+.ci-alternate-layout,
+.ci-data-layout,
+.ci-results-layout,
+.ci-ablation-layout,
+.ci-expert-layout,
+.ci-boundary-layout {
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+}
+
+.ci-cover-scene {
+  overflow: hidden;
+}
+
+.ci-cover-scene svg {
+  display: block;
+}
+
+.ci-gap-layout,
+.ci-io-layout,
+.ci-qkv-layout,
+.ci-guidance-layout,
+.ci-adain-layout,
+.ci-classes-layout,
+.ci-alternate-layout,
+.ci-data-layout,
+.ci-results-layout,
+.ci-ablation-layout,
+.ci-expert-layout,
+.ci-boundary-layout {
+  position: relative;
+  display: grid;
+  gap: 22px;
+  overflow: hidden;
+  color: var(--ink);
+  font-size: var(--ppt-body-text);
+}
+
+.ci-gap-layout,
+.ci-qkv-layout,
+.ci-guidance-layout,
+.ci-adain-layout,
+.ci-classes-layout {
+  grid-template-columns: 1010px minmax(0, 1fr);
+}
+
+.ci-io-layout {
+  grid-template-columns: 620px 500px minmax(0, 1fr);
+}
+
+.ci-alternate-layout,
+.ci-data-layout {
+  grid-template-columns: 1010px minmax(0, 1fr);
+}
+
+.ci-results-layout {
+  grid-template-columns: 500px 530px minmax(0, 1fr);
+}
+
+.ci-ablation-layout,
+.ci-boundary-layout {
+  grid-template-columns: 1030px minmax(0, 1fr);
+}
+
+.ci-expert-layout {
+  grid-template-columns: 850px minmax(0, 1fr);
+}
+
+.ci-scene-frame,
+.ci-io-visual,
+.ci-results-figure,
+.ci-ablation-figure,
+.ci-expert-figure {
+  position: relative;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+  border-radius: 16px;
+  background: var(--paper-scene-bg);
+}
+
+.ci-scene-frame {
+  font-size: 0;
+  line-height: 0;
+}
+
+.ci-scene-frame > svg,
+.ci-io-visual > svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+.ci-console,
+.ci-io-console,
+.ci-results-console {
+  min-width: 0;
+  min-height: 0;
+  padding: 26px;
+  overflow: hidden;
+  background: linear-gradient(145deg, #fffdf6, #f1ebde);
+  border: 1px solid #d2c5aa;
+  border-radius: 16px;
+  box-shadow: 0 12px 24px rgba(91, 77, 57, .12);
+}
+
+.ci-console,
+.ci-io-console,
+.ci-results-console {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 16px;
+}
+
+.ci-mode-switch,
+.ci-choice-list,
+.ci-class-switch,
+.ci-artifact-list,
+.ci-check-list {
+  display: grid;
+  gap: 9px;
+}
+
+.ci-mode-switch {
+  grid-template-columns: 1fr 1fr;
+}
+
+.ci-class-switch {
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.ci-adain-layout .ci-console {
+  gap: 10px;
+  padding: 20px;
+}
+
+.ci-adain-layout .ci-class-switch button {
+  min-height: 52px;
+  padding: 6px 2px;
+}
+
+.ci-adain-layout .ci-gauges,
+.ci-adain-layout .ci-gauges svg {
+  height: 125px;
+  min-height: 125px;
+}
+
+.ci-adain-layout .ci-gauges {
+  display: grid;
+  align-content: center;
+  gap: 12px;
+}
+
+.ci-gauge-row {
+  display: grid;
+  grid-template-columns: 72px 1fr;
+  align-items: center;
+  gap: 10px;
+}
+
+.ci-gauge-row > span {
+  font-size: var(--ppt-body-text);
+  font-weight: 700;
+}
+
+.ci-gauge-row > i {
+  display: block;
+  height: 22px;
+  overflow: hidden;
+  background: #e6dfd0;
+  border-radius: 999px;
+}
+
+.ci-gauge-row > i > em {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+}
+
+.ci-adain-layout .ci-formula-box {
+  padding: 9px 10px;
+  font-size: var(--ppt-body-text);
+}
+
+.ci-adain-layout .ci-feedback {
+  min-height: 76px;
+  padding: 10px 12px;
+}
+
+.ci-mode-switch button,
+.ci-choice-list button,
+.ci-class-switch button,
+.ci-artifact-list button,
+.ci-check-list button,
+.ci-result-row {
+  min-height: 52px;
+  padding: 8px 12px;
+  color: var(--ink);
+  background: #fffdf6;
+  border: 2px solid #d1c4aa;
+  border-radius: 10px;
+  font-size: var(--ppt-body-text);
+  font-weight: 700;
+}
+
+.ci-mode-switch button.is-selected,
+.ci-choice-list button.is-selected,
+.ci-class-switch button.is-selected,
+.ci-artifact-list button.is-selected,
+.ci-check-list button.is-selected {
+  color: var(--green);
+  background: #e5efe7;
+  border-color: var(--green);
+}
+
+.ci-mode-switch button.is-danger,
+.ci-choice-list button.is-danger {
+  color: var(--red);
+  background: #fae8eb;
+  border-color: var(--red);
+}
+
+.ci-mode-switch button.is-warning,
+.ci-choice-list button.is-warning {
+  color: #995026;
+  background: #fff0e4;
+  border-color: var(--orange);
+}
+
+.ci-principle-box,
+.ci-formula-box {
+  padding: 14px 16px;
+  background: #eef3f8;
+  border: 1px solid #b9c9d8;
+  border-left: 7px solid var(--blue);
+  border-radius: 10px;
+  font-size: var(--ppt-body-text);
+  line-height: 1.35;
+}
+
+.ci-principle-box strong {
+  display: block;
+  margin-bottom: 5px;
+  color: var(--blue);
+  font-size: var(--ppt-body-heading);
+}
+
+.ci-principle-box p,
+.ci-console > p,
+.ci-results-console > p {
+  margin: 0;
+  font-size: var(--ppt-body-text);
+  line-height: 1.35;
+}
+
+.ci-formula-box {
+  color: var(--blue);
+  font-family: "Cambria Math", Georgia, serif;
+  font-size: var(--ppt-body-heading);
+  text-align: center;
+}
+
+.ci-feedback {
+  display: flex;
+  align-items: center;
+  min-height: 88px;
+  padding: 14px 16px;
+  color: var(--blue);
+  background: #eef3f8;
+  border: 2px solid #b5c6d7;
+  border-radius: 10px;
+  font-size: var(--ppt-body-text);
+  line-height: 1.32;
+}
+
+.ci-feedback.is-success {
+  color: var(--green);
+  background: #e6f1e9;
+  border-color: #9cceb6;
+}
+
+.ci-feedback.is-error {
+  color: var(--red);
+  background: #fae7ea;
+  border-color: #dfa0aa;
+}
+
+.ci-feedback.is-warning {
+  color: #934c27;
+  background: #fff0e4;
+  border-color: #e8b08a;
+}
+
+.ci-feedback.is-current {
+  color: var(--blue);
+  background: #eef3f8;
+  border-color: #b5c6d7;
+}
+
+.ci-control-block {
+  display: grid;
+  gap: 12px;
+}
+
+.ci-control-block > span {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: var(--ppt-body-text);
+  font-weight: 700;
+}
+
+.ci-control-block > span b {
+  color: var(--orange);
+  white-space: nowrap;
+}
+
+.ci-control-block input[type="range"] {
+  min-height: 44px;
+}
+
+.ci-console small,
+.ci-io-console small,
+.ci-results-console small {
+  color: var(--muted);
+  font-size: var(--ppt-body-text);
+  line-height: 1.25;
+}
+
+.ci-svg-button {
+  cursor: pointer;
+}
+
+.ci-svg-button:focus {
+  outline: none;
+}
+
+.ci-svg-button:focus > rect {
+  filter: drop-shadow(0 0 8px rgba(240, 126, 71, .75));
+}
+
+.ci-io-figure {
+  min-width: 0;
+  min-height: 0;
+  padding: 10px;
+  overflow: hidden;
+  background: #fbf8ee;
+  border: 1px solid #d3c6ac;
+  border-radius: 16px;
+}
+
+.ci-io-figure .paper-figure,
+.ci-results-figure .paper-figure,
+.ci-ablation-figure .paper-figure,
+.ci-expert-figure .paper-figure {
+  display: grid;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  place-items: center;
+}
+
+.ci-io-figure .paper-figure img,
+.ci-results-figure .paper-figure img,
+.ci-ablation-figure .paper-figure img,
+.ci-expert-figure .paper-figure img {
+  display: block;
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  border: 0;
+  background: #fffdf6;
+}
+
+.ci-io-figure figcaption,
+.ci-results-figure figcaption,
+.ci-ablation-figure figcaption,
+.ci-expert-figure figcaption {
+  display: none;
+}
+
+.ci-step-pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.ci-step-pair > div {
+  display: grid;
+  gap: 4px;
+  padding: 12px;
+  text-align: center;
+  background: #f8f3e8;
+  border: 2px solid #d3c6ad;
+  border-radius: 10px;
+}
+
+.ci-step-pair > div.is-selected {
+  background: #fff0e5;
+  border-color: var(--orange);
+}
+
+.ci-step-pair strong,
+.ci-step-pair span {
+  font-size: var(--ppt-body-text);
+}
+
+.ci-results-chart {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  padding: 20px;
+  overflow: hidden;
+  background: #fbf8ef;
+  border: 1px solid #d2c4a9;
+  border-radius: 16px;
+}
+
+.ci-results-chart h3 {
+  margin: 0 0 8px;
+  font-size: var(--ppt-body-heading);
+  line-height: 1.2;
+}
+
+.ci-result-scale {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  padding-left: 190px;
+  color: var(--muted);
+  font-size: var(--ppt-body-text);
+}
+
+.ci-result-row {
+  display: grid;
+  grid-template-columns: 184px minmax(0, 1fr);
+  align-items: center;
+  min-height: 78px;
+  padding: 5px 0;
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid #ddd5c6;
+  text-align: left;
+}
+
+.ci-result-row > span {
+  font-size: var(--ppt-body-text);
+  font-weight: 700;
+}
+
+.ci-result-row.is-selected > span {
+  color: var(--green);
+}
+
+.ci-result-track {
+  position: relative;
+  height: 42px;
+  background: linear-gradient(transparent 19px, #d9d5ca 19px, #d9d5ca 22px, transparent 22px);
+}
+
+.ci-result-track i {
+  position: absolute;
+  top: 12px;
+  height: 16px;
+  border-top: 4px solid;
+  border-bottom: 4px solid;
+  opacity: .62;
+}
+
+.ci-result-track b {
+  position: absolute;
+  top: 9px;
+  width: 20px;
+  height: 20px;
+  transform: translateX(-50%);
+  border: 3px solid #fffdf6;
+  border-radius: 50%;
+}
+
+.ci-result-track strong {
+  position: absolute;
+  top: 0;
+  font-size: var(--ppt-body-text);
+  line-height: 1.1;
+  white-space: nowrap;
+}
+
+.ci-results-note {
+  margin-top: auto;
+  padding: 9px 12px;
+  color: var(--blue);
+  background: #eef3f8;
+  border-left: 6px solid var(--blue);
+  border-radius: 8px;
+  font-size: var(--ppt-body-text);
+  line-height: 1.2;
+}
+
+.ci-choice-label {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  padding-bottom: 12px;
+  border-bottom: 2px solid #d4c7ae;
+  font-size: var(--ppt-body-text);
+}
+
+.ci-choice-label strong {
+  color: var(--green);
+  font-size: var(--ppt-body-heading);
+}
+
+.ci-expert-figure {
+  position: relative;
+}
+
+.ci-magnifier {
+  position: absolute;
+  width: 64px;
+  height: 64px;
+  border: 7px solid var(--orange);
+  border-radius: 50%;
+  box-shadow: 0 0 0 5px rgba(255, 255, 255, .75);
+  pointer-events: none;
+}
+
+.ci-artifact-list button {
+  text-align: left;
+}
+
+.ci-check-list button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  text-align: left;
+}
+
+.ci-check-list button b {
+  color: var(--green);
+  white-space: nowrap;
+}
+
+.ci-fold-ruler {
+  position: relative;
+  padding: 34px 0 10px;
+}
+
+.ci-fold-ruler > div {
+  height: 18px;
+  overflow: hidden;
+  background: #e4dccb;
+  border-radius: 999px;
+}
+
+.ci-fold-ruler > div > i {
+  display: block;
+  height: 100%;
+  background: var(--orange);
+  border-radius: inherit;
+}
+
+.ci-fold-ruler > span {
+  position: absolute;
+  top: 0;
+  transform: translateX(-50%);
+  color: var(--green);
+  font-size: var(--ppt-body-text);
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.ci-results-console,
+.ci-io-console {
+  font-size: var(--ppt-body-text);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ci-cover-scene *,
+  .ci-scene-frame * {
+    animation-duration: .01ms !important;
+    transition-duration: .01ms !important;
+  }
+}
