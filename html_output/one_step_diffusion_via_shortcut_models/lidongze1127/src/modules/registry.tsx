@@ -1,0 +1,58 @@
+import React from 'react';
+import { ExampleSlider } from './exampleSlider';
+import { Analogy1 } from './analogy-1';
+import { Analogy10 } from './analogy-10';
+import { Analogy2 } from './analogy-2';
+import { Analogy3 } from './analogy-3';
+import { Analogy4 } from './analogy-4';
+import { Analogy5 } from './analogy-5';
+import { Analogy6 } from './analogy-6';
+import { Analogy7 } from './analogy-7';
+import { Analogy8 } from './analogy-8';
+import { Analogy9 } from './analogy-9';
+import { ComposeShortcut } from './compose-shortcut';
+import { EulerBudget } from './euler-budget';
+import { EulerCompare } from './euler-compare';
+import { HeroLocal } from './hero-local';
+import { HeroShortcut } from './hero-shortcut';
+import { JointTraining } from './joint-training';
+import { SamplingBudget } from './sampling-budget';
+import { ShortcutArchitecture } from './shortcut-architecture';
+import { ShortcutBenchmark } from './shortcut-benchmark';
+import { ShortcutGuidance } from './shortcut-guidance';
+import { ShortcutInterpolation } from './shortcut-interpolation';
+import { ShortcutPolicies } from './shortcut-policies';
+import { TrainingPair } from './training-pair';
+import { VelocityAmbiguity } from './velocity-ambiguity';
+
+export interface WidgetProps {
+  chapterId: string;
+  moduleId: string;
+}
+
+export const widgetRegistry: Record<string, React.FC<WidgetProps>> = {};
+widgetRegistry['example-slider'] = ExampleSlider;
+widgetRegistry['analogy-1'] = Analogy1;
+widgetRegistry['analogy-10'] = Analogy10;
+widgetRegistry['analogy-2'] = Analogy2;
+widgetRegistry['analogy-3'] = Analogy3;
+widgetRegistry['analogy-4'] = Analogy4;
+widgetRegistry['analogy-5'] = Analogy5;
+widgetRegistry['analogy-6'] = Analogy6;
+widgetRegistry['analogy-7'] = Analogy7;
+widgetRegistry['analogy-8'] = Analogy8;
+widgetRegistry['analogy-9'] = Analogy9;
+widgetRegistry['compose-shortcut'] = ComposeShortcut;
+widgetRegistry['euler-budget'] = EulerBudget;
+widgetRegistry['euler-compare'] = EulerCompare;
+widgetRegistry['hero-local'] = HeroLocal;
+widgetRegistry['hero-shortcut'] = HeroShortcut;
+widgetRegistry['joint-training'] = JointTraining;
+widgetRegistry['sampling-budget'] = SamplingBudget;
+widgetRegistry['shortcut-architecture'] = ShortcutArchitecture;
+widgetRegistry['shortcut-benchmark'] = ShortcutBenchmark;
+widgetRegistry['shortcut-guidance'] = ShortcutGuidance;
+widgetRegistry['shortcut-interpolation'] = ShortcutInterpolation;
+widgetRegistry['shortcut-policies'] = ShortcutPolicies;
+widgetRegistry['training-pair'] = TrainingPair;
+widgetRegistry['velocity-ambiguity'] = VelocityAmbiguity;
