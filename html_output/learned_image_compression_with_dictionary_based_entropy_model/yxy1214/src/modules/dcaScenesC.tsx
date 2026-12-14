@@ -166,14 +166,14 @@ export function DictionarySizeTokenScene(_: SceneProps) {
 }
 
 const speedModels = [
-  { name: 'Ours', latency: 193, bd: -17, color: '#228d5c' },
-  { name: 'MLIC++', latency: 772, bd: -15.1, color: '#27446e' },
-  { name: 'CCA', latency: 223, bd: -13.7, color: '#7c3aed' },
-  { name: 'TCM', latency: 293, bd: -11.8, color: '#f07e47' },
-  { name: 'WeConvene', latency: 545, bd: -8.5, color: '#c43f52' },
-  { name: 'ELIC', latency: 210, bd: -7.1, color: '#76906a' },
-  { name: 'WACNN', latency: 193, bd: -4.8, color: '#9a6a42' },
-  { name: 'STF', latency: 233, bd: -4.3, color: '#68778f' },
+  { name: 'Ours', latency: 193, enc: '93', dec: '100', params: '119.2M', bd: -17, color: '#228d5c' },
+  { name: 'MLIC++', latency: 772, enc: '362', dec: '410', params: '116.5M', bd: -15.1, color: '#27446e' },
+  { name: 'CCA', latency: 223, enc: '122', dec: '101', params: '64.9M', bd: -13.7, color: '#7c3aed' },
+  { name: 'TCM', latency: 293, enc: '142', dec: '151', params: '75.9M', bd: -11.8, color: '#f07e47' },
+  { name: 'WeConvene', latency: 545, enc: '275', dec: '271', params: '105.5M', bd: -8.5, color: '#c43f52' },
+  { name: 'ELIC', latency: 210, enc: '91', dec: '119', params: '41.9M', bd: -7.1, color: '#76906a' },
+  { name: 'WACNN', latency: 193, enc: '80', dec: '113', params: '75.0M', bd: -4.8, color: '#9a6a42' },
+  { name: 'STF', latency: 233, enc: '102', dec: '131', params: '99.8M', bd: -4.3, color: '#68778f' },
 ];
 
 export function RateSpeedScene(_: SceneProps) {
@@ -232,10 +232,13 @@ export function RateSpeedScene(_: SceneProps) {
               : '选择其他散点继续比较；坐标保持论文表中的同一协议。'}
         </p>
         <div className="dca-facts-strip">
-          <span>119.2M 参数</span>
-          <span>Enc 93 ms</span>
-          <span>Dec 100 ms</span>
+          <span>{current.params} 参数</span>
+          <span>Enc {current.enc} ms</span>
+          <span>Dec {current.dec} ms</span>
         </div>
+        <p className="dca-metric-definition">
+          BD-rate 以 VVC VTM-12.1 为 0% 锚点：负值表示在相近质量下平均码率更低，数值越小越好。
+        </p>
         <SectionNote>延迟和 GFLOPs 按 Kodak 条件计算；更换硬件后数值不能直接照搬。</SectionNote>
       </aside>
     </div>

@@ -22,3 +22,9 @@ export {
   DomainBoundaryScene,
   DeploymentDecisionScene,
 } from './dcaScenesC';
+
+export {
+  CompressionRoadmapScene,
+  DictionaryPriorMapScene,
+  FormulaWalkthroughScene,
+} from './dcaScenesD';

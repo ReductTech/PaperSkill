@@ -366,3 +366,76 @@ export const tutorial: TutorialData = {
     "deployment-decision": "./thumbnails/deployment-decision.jpg"
   }
 };
+
+tutorial.chapters[0].modules.unshift({
+  kind: 'module',
+  id: 'compression-roadmap',
+  title: '从图像到码流',
+  desc: '逐步查看编码、量化、超先验、熵模型、熵编码和解码各自负责什么。',
+  componentId: 'compression-roadmap',
+});
+
+tutorial.chapters[0].scenes.unshift({
+  id: 'compression-roadmap',
+  title: '一张图像怎样变成可解码的码流',
+  goal: '先建立学习式图像压缩的整体地图，再理解 DCAE 改的是哪一步。',
+  summary: '编码器得到潜变量，量化后由熵模型估概率，码流再经解码器重建图像。',
+  interaction: '点击六个阶段或使用下一步，查看当前公式、作用和数据形态如何变化。',
+  next: '理解码率为何与概率分布紧密相关。',
+  notes: '基础流程对应论文第 1 页与第 3 节式 1-2。页面中的“布纹”是学习类比；潜变量和熵编码步骤与 LIC 流程一致，但未显示实际张量尺寸。',
+  componentId: 'compression-roadmap',
+  moduleId: 'compression-roadmap',
+});
+
+tutorial.chapters[1].modules.unshift({
+  kind: 'module',
+  id: 'dictionary-prior-map',
+  title: '内部上下文与外部字典',
+  desc: '开关当前图像内部线索和训练集字典先验，分清这篇论文真正新增的信息通路。',
+  componentId: 'dictionary-prior-map',
+});
+
+tutorial.chapters[1].scenes.unshift({
+  id: 'dictionary-prior-map',
+  title: '这篇论文真正新增的是哪一条信息通路',
+  goal: '分清 Fz、y<i 与共享字典 D 的来源，理解为什么 DCAE 不是普通自注意力的换名。',
+  summary: '内部上下文来自当前图像，字典来自训练集典型纹理；两者共同参与当前切片的预测。',
+  interaction: '分别开关内部上下文和外部字典，观察缺失纹理可获得哪些线索以及最终信息通路是否完整。',
+  next: '查看共享字典如何同时服务编码与解码，并且不额外传输。',
+  notes: '论文第 2-4 节强调已有方法主要利用潜变量内部依赖，DCAE 则显式查询训练集字典；字典共享时不增加逐图码率。信息源数量是教学开关，不是论文指标。',
+  componentId: 'dictionary-prior-map',
+  moduleId: 'dictionary-prior-map',
+});
+
+tutorial.chapters[2].modules.unshift({
+  kind: 'module',
+  id: 'formula-walkthrough',
+  title: 'DCAE 公式逐步展开',
+  desc: '选择查询纹理并逐步查看 Q/K/V、相似度、softmax、F_dict 和 μ/σ。',
+  componentId: 'formula-walkthrough',
+});
+
+tutorial.chapters[2].scenes.unshift({
+  id: 'formula-walkthrough',
+  title: '把 Q、K、V、softmax 和 μ/σ 串成一条完整公式',
+  goal: '逐步读懂 DCAE 从局部纹理到分布参数的计算链，而不是只记最终结构名。',
+  summary: '多尺度特征生成查询，字典生成键和值，注意力加权得到 F_dict，再进入熵模块与残差预测。',
+  interaction: '选择三种查询纹理并推进五个步骤，观察相似度、softmax 权重、最相近条目和最终 μ/σ 通路。',
+  next: '把这些组件放回完整压缩流程，检查分布估计和残差预测。',
+  notes: '论文第 5 页式 7-8 定义 Q/K/V 与 A=SoftMax(QKᵀ/τ)、F_dict=AV；第 4 页式 4 说明 F_dict 同时进入 f_E 与 f_LRP。数值为四条目教学示例，真实字典为 128×640。',
+  componentId: 'formula-walkthrough',
+  moduleId: 'formula-walkthrough',
+});
+
+tutorial.thumbnails = {
+  ...(tutorial.thumbnails ?? {}),
+  'compression-roadmap': './thumbnails/compression-roadmap.jpg',
+  'dictionary-prior-map': './thumbnails/dictionary-prior-map.jpg',
+  'formula-walkthrough': './thumbnails/formula-walkthrough.jpg',
+};
+
+const formulaScene = tutorial.chapters[2]?.scenes.find((scene) => scene.id === 'formula-walkthrough');
+if (formulaScene) {
+  formulaScene.title = '展开 DCAE 的注意力公式';
+  formulaScene.goal = '从局部纹理逐步走到字典加权和分布参数。';
+}
