@@ -1,0 +1,348 @@
+/* Paper-specific styles for Language Models Need Sleep (Study & Nightly Archiving theme).
+   Strictly honors contract.md §2.5 (three body type tokens: --ppt-body-text 28px,
+   --ppt-body-heading 34px, --ppt-body-emphasis 44px) and §5 semantic color roles. */
+
+:root {
+  --paper-scene-bg: #f7f6f1;
+  --paper-wood-light: #e3dac8;
+  --paper-wood-dark: #8b7355;
+  --paper-walnut: #92400e;
+  --paper-surface: #fbfaf6;
+}
+
+/* ---------- Cover animations (664 x 324 panel body) ---------- */
+.sleep-cover-wrap {
+  width: 100%;
+  height: 100%;
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+  gap: 8px;
+}
+.sleep-cover-wrap svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+  border-radius: 14px;
+  border: 1px solid var(--line);
+  background: var(--paper-scene-bg);
+}
+.sleep-cover-status {
+  font-size: var(--ppt-body-text);
+  font-weight: 700;
+  text-align: center;
+  padding: 6px 14px;
+  border-radius: 12px;
+  background: var(--red-soft);
+  color: var(--red);
+  line-height: 1.25;
+}
+.sleep-cover-status.is-success {
+  background: var(--green-soft);
+  color: var(--green);
+}
+
+/* ---------- Shared body primitives (strictly 3 type roles) ---------- */
+.sleep-split {
+  display: grid;
+  grid-template-columns: minmax(0, 1.32fr) minmax(0, 0.96fr);
+  gap: 24px;
+  align-items: stretch;
+}
+.sleep-split-even {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 24px;
+  align-items: stretch;
+}
+.sleep-split-wide {
+  display: grid;
+  grid-template-columns: minmax(0, 1.48fr) minmax(0, 0.85fr);
+  gap: 24px;
+  align-items: stretch;
+}
+.sleep-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-width: 0;
+  min-height: 0;
+}
+.sleep-canvas-box {
+  background: var(--paper-scene-bg);
+  border: 1.5px solid var(--line);
+  border-radius: 18px;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+  min-height: 0;
+}
+.sleep-canvas-box svg {
+  width: 100%;
+  height: 100%;
+  flex: 1 1 auto;
+  min-height: 0;
+  display: block;
+}
+.sleep-panel {
+  background: var(--paper-surface);
+  border: 1.5px solid var(--line);
+  border-radius: 18px;
+  padding: 14px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+}
+.sleep-heading {
+  margin: 0;
+  font-size: var(--ppt-body-heading);
+  font-weight: 800;
+  line-height: 1.22;
+  color: var(--ink);
+}
+.sleep-text {
+  margin: 0;
+  font-size: var(--ppt-body-text);
+  font-weight: 500;
+  line-height: 1.38;
+  color: var(--ink);
+}
+.sleep-muted {
+  color: var(--ink-2);
+}
+.sleep-emphasis {
+  margin: 0;
+  font-size: var(--ppt-body-emphasis);
+  font-weight: 800;
+  line-height: 1.15;
+  color: var(--blue);
+  font-variant-numeric: tabular-nums;
+}
+.sleep-formula-box {
+  background: #ffffff;
+  border: 1.5px solid var(--line);
+  border-left: 5px solid var(--blue);
+  border-radius: 12px;
+  padding: 12px 16px;
+  font-size: var(--ppt-body-text);
+  font-weight: 700;
+  line-height: 1.35;
+  color: var(--ink);
+}
+.sleep-formula-box.is-large {
+  font-size: var(--ppt-body-heading);
+}
+
+/* ---------- Controls ---------- */
+.sleep-btn-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.sleep-btn {
+  border: 2px solid var(--line-2);
+  background: #ffffff;
+  color: var(--ink);
+  border-radius: 12px;
+  padding: 6px 14px;
+  font-size: var(--ppt-body-text);
+  font-weight: 700;
+  line-height: 1.18;
+  cursor: pointer;
+  transition: background 150ms ease, border-color 150ms ease, color 150ms ease;
+}
+.sleep-btn:hover {
+  border-color: var(--blue);
+  background: var(--blue-soft);
+}
+.sleep-btn.is-active {
+  background: var(--blue);
+  border-color: var(--blue);
+  color: #ffffff;
+}
+.sleep-btn.is-green.is-active {
+  background: var(--green);
+  border-color: var(--green);
+  color: #ffffff;
+}
+.sleep-btn.is-red.is-active {
+  background: var(--red);
+  border-color: var(--red);
+  color: #ffffff;
+}
+.sleep-btn.is-purple.is-active {
+  background: var(--purple);
+  border-color: var(--purple);
+  color: #ffffff;
+}
+.sleep-btn.is-orange.is-active {
+  background: var(--orange);
+  border-color: var(--orange);
+  color: #ffffff;
+}
+
+.sleep-slider-row {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.sleep-slider-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  font-size: var(--ppt-body-text);
+  font-weight: 700;
+}
+.sleep-slider-val {
+  color: var(--orange);
+  font-variant-numeric: tabular-nums;
+}
+.sleep-slider-row input[type='range'] {
+  width: 100%;
+  height: 10px;
+  accent-color: var(--orange);
+  cursor: pointer;
+}
+
+/* ---------- Feedback Banner ---------- */
+.sleep-feedback {
+  margin-top: auto;
+  padding: 12px 16px;
+  border-radius: 14px;
+  font-size: var(--ppt-body-text);
+  font-weight: 700;
+  line-height: 1.32;
+  background: var(--blue-soft);
+  color: var(--blue);
+  border: 1.5px solid rgba(39, 68, 110, 0.25);
+}
+.sleep-feedback.is-success {
+  background: var(--green-soft);
+  color: var(--green);
+  border-color: rgba(34, 141, 92, 0.35);
+}
+.sleep-feedback.is-danger {
+  background: var(--red-soft);
+  color: var(--red);
+  border-color: rgba(196, 63, 82, 0.35);
+}
+.sleep-feedback.is-warn {
+  background: var(--orange-soft);
+  color: #9a4414;
+  border-color: rgba(240, 126, 71, 0.45);
+}
+.sleep-feedback.is-purple {
+  background: var(--purple-soft);
+  color: var(--purple);
+  border-color: rgba(124, 58, 237, 0.35);
+}
+
+/* ---------- Vignette & Metric Row ---------- */
+.sleep-vignette {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 14px;
+  border-radius: 14px;
+  background: var(--paper-scene-bg);
+  border: 1.5px solid var(--line);
+  font-size: var(--ppt-body-text);
+  font-weight: 700;
+  color: var(--ink);
+}
+.sleep-kpi-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+.sleep-kpi {
+  background: #ffffff;
+  border: 1.5px solid var(--line);
+  border-radius: 14px;
+  padding: 10px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.sleep-kpi-label {
+  font-size: var(--ppt-body-text);
+  color: var(--ink-2);
+  font-weight: 600;
+  line-height: 1.2;
+}
+.sleep-kpi-val {
+  font-size: var(--ppt-body-heading);
+  font-weight: 800;
+  line-height: 1.15;
+  font-variant-numeric: tabular-nums;
+}
+.sleep-kpi-val.is-green { color: var(--green); }
+.sleep-kpi-val.is-red { color: var(--red); }
+.sleep-kpi-val.is-blue { color: var(--blue); }
+.sleep-kpi-val.is-orange { color: var(--orange); }
+.sleep-kpi-val.is-purple { color: var(--purple); }
+
+/* ---------- Original Figure container ---------- */
+.sleep-fig-stage {
+  flex: 1 1 auto;
+  min-height: 0;
+  background: #ffffff;
+  border: 1.5px solid var(--line);
+  border-radius: 16px;
+  padding: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+.sleep-fig-stage img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+/* ---------- Bar charts & lists ---------- */
+.sleep-bar-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.sleep-bar-row {
+  display: grid;
+  grid-template-columns: 270px minmax(0, 1fr) 92px;
+  align-items: center;
+  gap: 10px;
+  font-size: var(--ppt-body-text);
+  font-weight: 700;
+  line-height: 1.15;
+}
+.sleep-bar-row > span:first-child {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.sleep-bar-track {
+  height: 24px;
+  background: #e9eef5;
+  border-radius: 8px;
+  overflow: hidden;
+  position: relative;
+}
+.sleep-bar-fill {
+  height: 100%;
+  border-radius: 8px;
+  transition: width 260ms ease;
+}
+.sleep-clickable {
+  cursor: pointer;
+}
+.sleep-clickable:focus-visible {
+  outline: 3px solid var(--orange);
+  outline-offset: 2px;
+}
