@@ -1,0 +1,58 @@
+import React from 'react';
+import { GvAbsRel } from './gv-abs-rel';
+import { GvCeiling } from './gv-ceiling';
+import { GvCoordWays } from './gv-coord-ways';
+import { GvCount } from './gv-count';
+import { GvDataMix } from './gv-data-mix';
+import { GvDetect } from './gv-detect';
+import { GvFourRefers } from './gv-four-refers';
+import { GvGround } from './gv-ground';
+import { GvHeroClassic } from './gv-hero-classic';
+import { GvHeroNew } from './gv-hero-new';
+import { GvHeroOld } from './gv-hero-old';
+import { GvHeroSentence } from './gv-hero-sentence';
+import { GvKit } from './gv-kit';
+import { GvLimits } from './gv-limits';
+import { GvNoHead } from './gv-no-head';
+import { GvProjector } from './gv-projector';
+import { GvRegionToken } from './gv-region-token';
+import { GvResampler } from './gv-resampler';
+import { GvScore } from './gv-score';
+import { GvSplitScore } from './gv-split-score';
+import { GvStages } from './gv-stages';
+import { GvTextBox } from './gv-text-box';
+import { GvThreeFixes } from './gv-three-fixes';
+import { GvTokenMath } from './gv-token-math';
+import { GvV1Anchor } from './gv-v1-anchor';
+
+export interface WidgetProps {
+  chapterId: string;
+  moduleId: string;
+}
+
+export const widgetRegistry: Record<string, React.FC<WidgetProps>> = {};
+widgetRegistry['gv-abs-rel'] = GvAbsRel;
+widgetRegistry['gv-ceiling'] = GvCeiling;
+widgetRegistry['gv-coord-ways'] = GvCoordWays;
+widgetRegistry['gv-count'] = GvCount;
+widgetRegistry['gv-data-mix'] = GvDataMix;
+widgetRegistry['gv-detect'] = GvDetect;
+widgetRegistry['gv-four-refers'] = GvFourRefers;
+widgetRegistry['gv-ground'] = GvGround;
+widgetRegistry['gv-hero-classic'] = GvHeroClassic;
+widgetRegistry['gv-hero-new'] = GvHeroNew;
+widgetRegistry['gv-hero-old'] = GvHeroOld;
+widgetRegistry['gv-hero-sentence'] = GvHeroSentence;
+widgetRegistry['gv-kit'] = GvKit;
+widgetRegistry['gv-limits'] = GvLimits;
+widgetRegistry['gv-no-head'] = GvNoHead;
+widgetRegistry['gv-projector'] = GvProjector;
+widgetRegistry['gv-region-token'] = GvRegionToken;
+widgetRegistry['gv-resampler'] = GvResampler;
+widgetRegistry['gv-score'] = GvScore;
+widgetRegistry['gv-split-score'] = GvSplitScore;
+widgetRegistry['gv-stages'] = GvStages;
+widgetRegistry['gv-text-box'] = GvTextBox;
+widgetRegistry['gv-three-fixes'] = GvThreeFixes;
+widgetRegistry['gv-token-math'] = GvTokenMath;
+widgetRegistry['gv-v1-anchor'] = GvV1Anchor;
